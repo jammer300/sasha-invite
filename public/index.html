@@ -343,42 +343,6 @@ footer b{display:block;font-size:34px;color:var(--gold2);font-weight:500;margin-
     $$('.rv').forEach(function(el){io.observe(el)});
   } else { $$('.rv').forEach(function(el){el.classList.add('in')}); }
 
-  // RSVP
-  var more = $('#more');
-  function val(name){ var r=document.querySelector('input[name='+name+']:checked'); return r ? r.value : ''; }
-  $$('input[name=attend]').forEach(function(r){ r.addEventListener('change', function(){ more.classList.toggle('show', val('attend')!=='no'); }); });
-  var g = $('#guests');
-  $('#gm').onclick = function(){ g.value = Math.max(1,(parseInt(g.value,10)||1)-1); };
-  $('#gp').onclick = function(){ g.value = Math.min(20,(parseInt(g.value,10)||1)+1); };
-  var saved = {}; try{ saved = JSON.parse(localStorage.getItem('sasha_rsvp')||'{}'); }catch(e){}
-  if (saved.name) $('#name').value = saved.name;
-
-  $('#send').onclick = function(){
-    var err = $('#err'); err.textContent='';
-    var name = $('#name').value.trim(), attend = val('attend');
-    if(!name){ err.textContent='Напишите, пожалуйста, ваше имя'; $('#name').focus(); return; }
-    if(!attend){ err.textContent='Выберите, придёте ли вы'; return; }
-    var stay = val('stay'), transfer = val('transfer');
-    if(attend!=='no'){
-      if(!stay){ err.textContent='Выберите, останетесь ли на ночёвку'; return; }
-      if(!transfer){ err.textContent='Выберите, нужен ли трансфер'; return; }
-    }
-    var body = { name:name, attend:attend, stay:stay, transfer:transfer, guests:parseInt(g.value,10)||1, comment:$('#comment').value.trim(), website:$('#website').value };
-    var btn = $('#send'); btn.disabled = true; btn.textContent='Отправляем…';
-    fetch('/api/rsvp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
-      .then(function(x){
-        if(!x.ok) throw new Error(x.j && x.j.error || 'Не удалось отправить');
-        try{ localStorage.setItem('sasha_rsvp', JSON.stringify({name:name})); }catch(e){}
-        var t = attend==='yes' ? 'Ура, ждём вас, '+name+'! Ваш ответ получен.' : attend==='maybe' ? 'Спасибо, '+name+'! Когда определитесь, просто заполните анкету ещё раз с тем же именем.' : 'Спасибо, '+name+', что ответили. Нам будет вас не хватать.';
-        $('#thanksText').textContent = t;
-        $('#formBody').style.display='none'; $('#thanks').style.display='block';
-        $('#formBox').scrollIntoView({behavior:'smooth',block:'start'});
-      })
-      .catch(function(e){ err.textContent = (e && e.message) || 'Не удалось отправить, попробуйте ещё раз'; })
-      .then(function(){ btn.disabled=false; btn.textContent='Отправить ответ'; });
-  };
-  $('#again').onclick = function(){ $('#thanks').style.display='none'; $('#formBody').style.display='block'; };
 })();
 </script>
 </body>
