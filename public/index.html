@@ -143,6 +143,9 @@ footer b{display:block;font-size:34px;color:var(--gold2);font-weight:500;margin-
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 @media (min-width:700px){.hero h1{font-size:140px}}
+.reply{background:linear-gradient(160deg,var(--burg),#4a1520);border:1px solid rgba(226,200,143,.35);border-radius:8px;padding:30px 24px;text-align:center}
+.reply h2{color:var(--gold2)}
+.reply p{font-family:var(--serif);font-size:23px;line-height:1.35;color:var(--cream)}
 </style>
 </head>
 <body>
@@ -154,7 +157,7 @@ footer b{display:block;font-size:34px;color:var(--gold2);font-weight:500;margin-
     <h1>Саша</h1>
     <div class="sub">день рождения в горах Бедугула</div>
     <div class="when" id="heroWhen"></div>
-    <a class="btn gold" href="#rsvp">Ответить на приглашение</a>
+    <a class="btn gold" href="#reply">Как подтвердить участие</a>
   </div>
 </header>
 
@@ -212,7 +215,7 @@ footer b{display:block;font-size:34px;color:var(--gold2);font-weight:500;margin-
       <div>5<span>спален в доме</span></div>
       <div>20<span>декабря: второй день с баней</span></div>
     </div>
-    <p style="margin-top:14px;color:var(--cream)"><b data-cfg="stayNote"></b>. Если хочется продлить праздник, оставайтесь с ночёвкой. Отметьте это в анкете ниже.</p>
+    <p style="margin-top:14px;color:var(--cream)"><b data-cfg="stayNote"></b>. Если хочется продлить праздник, оставайтесь с ночёвкой.</p>
   </div>
 </section>
 
@@ -240,71 +243,11 @@ footer b{display:block;font-size:34px;color:var(--gold2);font-weight:500;margin-
 
 <hr class="rule">
 
-<section id="rsvp" class="rv">
-  <div class="form" id="formBox">
-    <div class="eyebrow" style="color:var(--rust)">Ответ на приглашение</div>
+<section id="reply" class="rv">
+  <div class="reply">
+    <div class="eyebrow">Подтверждение</div>
     <h2>Будете ли вы?</h2>
-    <p class="lead">Займёт минуту. Ответ можно будет изменить: просто заполните анкету ещё раз с тем же именем.</p>
-
-    <div id="formBody">
-      <div class="f">
-        <label for="name">Ваше имя</label>
-        <input id="name" type="text" autocomplete="name" maxlength="80" placeholder="Например, Анна Иванова">
-      </div>
-
-      <div class="f">
-        <div class="l">Придёте ли вы?</div>
-        <div class="opts" id="attend">
-          <label class="opt"><input type="radio" name="attend" value="yes"><span>Да, приду</span></label>
-          <label class="opt"><input type="radio" name="attend" value="maybe"><span>Пока не знаю</span></label>
-          <label class="opt"><input type="radio" name="attend" value="no"><span>К сожалению, нет</span></label>
-        </div>
-      </div>
-
-      <div class="cond" id="more">
-        <div class="f">
-          <div class="l">Сколько вас будет? <span class="hint">(включая вас)</span></div>
-          <div class="stepper">
-            <button type="button" id="gm" aria-label="Меньше">−</button>
-            <input id="guests" type="number" inputmode="numeric" min="1" max="20" value="1">
-            <button type="button" id="gp" aria-label="Больше">+</button>
-          </div>
-        </div>
-
-        <div class="f">
-          <div class="l">Останетесь на ночёвку и второй день с баней?</div>
-          <div class="opts two" id="stay">
-            <label class="opt"><input type="radio" name="stay" value="yes"><span>Да, останусь</span></label>
-            <label class="opt"><input type="radio" name="stay" value="no"><span>Нет</span></label>
-          </div>
-        </div>
-
-        <div class="f">
-          <div class="l">Нужен ли трансфер?</div>
-          <div class="opts" id="transfer">
-            <label class="opt"><input type="radio" name="transfer" value="both"><span>Да, туда и обратно</span></label>
-            <label class="opt"><input type="radio" name="transfer" value="there"><span>Только туда</span></label>
-            <label class="opt"><input type="radio" name="transfer" value="back"><span>Только обратно</span></label>
-            <label class="opt"><input type="radio" name="transfer" value="none"><span>Не нужен, доберусь сам</span></label>
-          </div>
-        </div>
-      </div>
-
-      <div class="f">
-        <label for="comment">Комментарий <span class="hint">(по желанию)</span></label>
-        <textarea id="comment" maxlength="1000" placeholder="Аллергии, пожелания, с кем приедете…"></textarea>
-      </div>
-
-      <input class="hp" id="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn" id="send" type="button">Отправить ответ</button>
-      <div class="err" id="err" role="alert"></div>
-    </div>
-
-    <div class="thanks" id="thanks" style="display:none">
-      <h2>Спасибо!</h2>
-      <p id="thanksText">Ваш ответ получен.</p>
-      <button class="btn" id="again" type="button">Изменить ответ</button>
-    </div>
+    <p>Подтверди, пожалуйста, участие — просто ответь Андрею в личные сообщения: будешь ли, нужен ли трансфер и останешься ли с ночёвкой на баню 20-го.</p>
   </div>
 </section>
 
