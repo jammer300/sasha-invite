@@ -1,0 +1,27 @@
+# Free keep-alive: pings the invitation site so the free Render service doesn't fall asleep.
+# Active through 21 Dec 2026 (UTC); after that the scheduled runs do nothing.
+name: keep-alive
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping site
+        run: |
+          if [ "$(date -u +%Y%m%d)" -gt 20261221 ]; then
+            echo "Keep-alive period is over (after 2026-12-21 UTC); skipping."
+            exit 0
+          fi
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -m 90 https://sasha-invite-xh2f.onrender.com/healthz || true)
+            echo "attempt $i: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          exit 1
