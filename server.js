@@ -3,6 +3,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const zlib = require("zlib");
 
 const PORT = process.env.PORT || 3000;
 const ADMIN_KEY = process.env.ADMIN_KEY || "";
@@ -106,22 +107,59 @@ function limited(ip) {
 }
 const clean = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, n);
 
+// content hashes for cache-busting (?v=...) — computed once per file, refreshed if the file changes
+const hashCache = new Map();
+function fileHash(name) {
+  try {
+    const f = path.join(PUBLIC, "img", name);
+    const st = fs.statSync(f);
+    const c = hashCache.get(name);
+    if (c && c.mtime === st.mtimeMs) return c.h;
+    const h = crypto.createHash("md5").update(fs.readFileSync(f)).digest("hex").slice(0, 8);
+    hashCache.set(name, { mtime: st.mtimeMs, h });
+    return h;
+  } catch { return "0"; }
+}
+
+const COMPRESSIBLE = new Set([".html", ".js", ".css", ".svg", ".txt", ".json"]);
+function sendBuffer(req, res, code, buf, headers, ext) {
+  const ae = String(req.headers["accept-encoding"] || "");
+  if (COMPRESSIBLE.has(ext) && buf.length > 512) {
+    headers["Vary"] = "Accept-Encoding";
+    if (/\bbr\b/.test(ae)) { buf = zlib.brotliCompressSync(buf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } }); headers["Content-Encoding"] = "br"; }
+    else if (/\bgzip\b/.test(ae)) { buf = zlib.gzipSync(buf, { level: 6 }); headers["Content-Encoding"] = "gzip"; }
+  }
+  headers["Content-Length"] = buf.length;
+  res.writeHead(code, headers);
+  res.end(req.method === "HEAD" ? undefined : buf);
+}
+
 function serveStatic(req, res, url) {
   let p = decodeURIComponent(url.pathname);
   if (p === "/") p = "/index.html";
   if (p === "/admin") p = "/admin.html";
+  if (p === "/favicon.ico" && !fs.existsSync(path.join(PUBLIC, "favicon.ico"))) { res.writeHead(204, { "Cache-Control": "public, max-age=604800" }); return res.end(); }
   const full = path.normalize(path.join(PUBLIC, p));
   if (!full.startsWith(PUBLIC) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) return send(res, 404, "Not found");
   const ext = path.extname(full).toLowerCase();
-  const headers = { "Content-Type": MIME[ext] || "application/octet-stream", "Cache-Control": ext === ".html" || p === "/config.js" ? "no-cache" : "public, max-age=3600" };
+  const st = fs.statSync(full);
+  const etag = '"' + crypto.createHash("md5").update(full + st.size + st.mtimeMs).digest("hex").slice(0, 16) + '"';
+  let cache;
+  if (ext === ".html") cache = "no-cache";                                  // always revalidate the page
+  else if (p === "/config.js") cache = "no-cache";                          // editable texts: revalidate
+  else if (url.searchParams.has("v")) cache = "public, max-age=31536000, immutable"; // versioned assets
+  else cache = "public, max-age=86400";
+  const headers = { "Content-Type": MIME[ext] || "application/octet-stream", "Cache-Control": cache, ETag: etag };
   if (p === "/admin.html") headers["X-Robots-Tag"] = "noindex, nofollow";
+  if (req.headers["if-none-match"] === etag) { res.writeHead(304, headers); return res.end(); }
+  let buf = fs.readFileSync(full);
   if (p === "/index.html") {
     const origin = (req.headers["x-forwarded-proto"] || "https").split(",")[0] + "://" + req.headers.host;
-    res.writeHead(200, headers);
-    return res.end(fs.readFileSync(full, "utf8").replace(/\{\{ORIGIN\}\}/g, origin));
+    let html = buf.toString("utf8").replace(/\{\{ORIGIN\}\}/g, origin);
+    html = html.replace(/\{\{V:([\w.-]+)\}\}/g, (_, n) => fileHash(n));
+    buf = Buffer.from(html, "utf8");
   }
-  res.writeHead(200, headers);
-  fs.createReadStream(full).pipe(res);
+  sendBuffer(req, res, 200, buf, headers, ext);
 }
 
 // ---------- server ----------
