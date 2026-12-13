@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Ответы гостей · Саша</title>
+<style>
+:root{--wine:#2b0f15;--burg:#6b1f2e;--gold:#c9a15a;--gold2:#e2c88f;--cream:#f5ebdd;--mute:#c9b6a6}
+*{box-sizing:border-box}body{margin:0;background:var(--wine);color:var(--cream);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:18px 16px 60px}
+.w{max-width:980px;margin:0 auto}h1{font-weight:500;color:var(--gold2);margin:4px 0 2px;font-size:26px}
+.m{color:var(--mute);font-size:13px;margin-bottom:16px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 22px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.t{border:1px solid rgba(201,161,90,.3);border-radius:8px;padding:14px;background:#3a141c}
+.t b{display:block;font-size:34px;line-height:1;color:var(--gold2);font-weight:500}.t span{font-size:12.5px;color:var(--mute)}
+.t small{display:block;color:var(--mute);font-size:11.5px;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-top:1px solid rgba(201,161,90,.2);vertical-align:top}
+th{color:var(--gold);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;border-top:0}
+.tw{overflow-x:auto}.yes{color:#9fd8a0}.no{color:#e59a93}.maybe{color:var(--gold2)}
+button,.b{font:600 13px system-ui;border:1px solid rgba(226,200,143,.6);background:transparent;color:var(--gold2);border-radius:999px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button.x{padding:4px 10px;color:#e59a93;border-color:#e59a93}
+input{font:16px system-ui;padding:12px;border-radius:6px;border:1px solid var(--gold);background:#fbf5ec;width:100%;max-width:340px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.err{color:#e59a93;margin-top:8px}
+</style></head><body><div class="w">
+<div id="login" style="display:none"><h1>Ответы гостей</h1><p class="m">Введите ключ доступа</p>
+<input id="k" type="password" placeholder="Ключ" autocomplete="current-password"> <button id="go" style="margin-top:8px">Войти</button><div class="err" id="e"></div></div>
+<div id="app" style="display:none">
+<h1>Ответы гостей · День рождения Саши</h1><div class="m" id="upd"></div>
+<div class="bar"><button id="ref">Обновить</button><button id="csv">Скачать CSV</button></div>
+<div class="tiles" id="tiles"></div>
+<div class="tw"><table><thead><tr><th>Имя</th><th>Придёт</th><th>Гостей</th><th>Ночёвка</th><th>Трансфер</th><th>Комментарий</th><th>Когда</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></div>
+<script>
+var KEY = new URLSearchParams(location.search).get('key') || sessionStorage.getItem('adm') || '';
+var A={yes:'Да',no:'Нет',maybe:'Не знает'}, T={both:'Туда и обратно',there:'Только туда',back:'Только обратно',none:'Не нужен'};
+var data=[];
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function api(m,q){return fetch('/api/admin/responses'+(q||''),{method:m,headers:{'x-admin-key':KEY}})}
+function fmt(d){try{return new Date(d).toLocaleString('ru-RU',{timeZone:'Asia/Makassar',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){return d}}
+function load(){
+  api('GET').then(function(r){ if(r.status===401){ show(false); return null;} return r.json(); }).then(function(j){
+    if(!j) return; sessionStorage.setItem('adm',KEY); if(location.search) history.replaceState(null,'','/admin'); data=j.responses; show(true); render();
+  }).catch(function(){ document.getElementById('e').textContent='Ошибка сети'; });
+}
+function show(ok){document.getElementById('login').style.display=ok?'none':'block';document.getElementById('app').style.display=ok?'block':'none'; if(!ok&&KEY) document.getElementById('e').textContent='Неверный ключ';}
+function sum(a,f){return a.reduce(function(s,x){return s+(f(x)?x.guests:0)},0)}
+function render(){
+  var yes=data.filter(function(x){return x.attend==='yes'}), maybe=data.filter(function(x){return x.attend==='maybe'}), no=data.filter(function(x){return x.attend==='no'});
+  var P=function(a){return sum(a,function(){return true})};
+  var tiles=[
+    ['Придут (человек)',P(yes),'ответов: '+yes.length+(maybe.length?' · ещё не знают: '+maybe.length+' ('+P(maybe)+' чел.)':'')],
+    ['Не придут',no.length,'ответов'],
+    ['Остаются на ночёвку',sum(yes,function(x){return x.stay==='yes'}),'человек'+(sum(maybe,function(x){return x.stay==='yes'})?' (+'+sum(maybe,function(x){return x.stay==='yes'})+' от «не знаю»)':'')],
+    ['Трансфер туда',sum(yes,function(x){return x.transfer==='both'||x.transfer==='there'}),'человек'+(sum(maybe,function(x){return x.transfer==='both'||x.transfer==='there'})?' (+'+sum(maybe,function(x){return x.transfer==='both'||x.transfer==='there'})+' от «не знаю»)':'')],
+    ['Трансфер обратно',sum(yes,function(x){return x.transfer==='both'||x.transfer==='back'}),'человек'+(sum(maybe,function(x){return x.transfer==='both'||x.transfer==='back'})?' (+'+sum(maybe,function(x){return x.transfer==='both'||x.transfer==='back'})+' от «не знаю»)':'')],
+    ['Только туда',sum(yes,function(x){return x.transfer==='there'}),'человек'],
+    ['Только обратно',sum(yes,function(x){return x.transfer==='back'}),'человек'],
+    ['Всего ответов',data.length,'']
+  ];
+  document.getElementById('tiles').innerHTML=tiles.map(function(t){return '<div class="t"><span>'+t[0]+'</span><b>'+t[1]+'</b><small>'+t[2]+'</small></div>'}).join('');
+  document.getElementById('upd').textContent='Обновлено: '+new Date().toLocaleTimeString('ru-RU',{timeZone:'Asia/Makassar'})+' (Бали). «Придут» считаются по ответам «Да».';
+  document.getElementById('rows').innerHTML=data.map(function(x){
+    return '<tr><td><b>'+esc(x.name)+'</b></td><td class="'+x.attend+'">'+A[x.attend]+'</td><td>'+(x.attend==='no'?'':x.guests)+'</td><td>'+(x.attend==='no'?'':(x.stay==='yes'?'Да':'Нет'))+'</td><td>'+(x.attend==='no'?'':T[x.transfer])+'</td><td>'+esc(x.comment)+'</td><td>'+fmt(x.updated_at||x.created_at)+'</td><td><button class="x" data-id="'+x.id+'">Удалить</button></td></tr>';
+  }).join('');
+}
+document.getElementById('rows').addEventListener('click',function(e){var id=e.target.getAttribute&&e.target.getAttribute('data-id'); if(!id) return; if(confirm('Удалить этот ответ?')) api('DELETE','?id='+id).then(load);});
+document.getElementById('ref').onclick=load;
+document.getElementById('go').onclick=function(){KEY=document.getElementById('k').value.trim();load();};
+document.getElementById('k').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('go').click()});
+document.getElementById('csv').onclick=function(){
+  var rows=[['Имя','Придёт','Гостей','Ночёвка','Трансфер','Комментарий','Обновлено']].concat(data.map(function(x){return [x.name,A[x.attend],x.guests,x.stay==='yes'?'Да':'Нет',T[x.transfer],x.comment,x.updated_at||x.created_at]}));
+  var csv='\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='sasha-rsvp.csv';a.click();
+};
+if(KEY) load(); else show(false);
+</script></body></html>

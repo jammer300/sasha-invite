@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>День рождения Саши · Бедугул</title>
+<meta name="description" content="Приглашаю вас отметить день рождения Саши в горах Бедугула. Ответьте, пожалуйста, придёте ли вы.">
+<meta name="theme-color" content="#2b0f15">
+<meta property="og:type" content="website">
+<meta property="og:title" content="День рождения Саши · Бедугул">
+<meta property="og:description" content="Вечер в горах, тёплые вещи, бархат и свечи. Отметьте, придёте ли вы.">
+<meta property="og:image" content="{{ORIGIN}}/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#2b0f15; --wine2:#3a141c; --burg:#6b1f2e; --rust:#b4552d; --gold:#c9a15a; --gold2:#e2c88f;
+  --cream:#f5ebdd; --paper:#efe2d0; --ink:#2a1a17; --rose:#d9a8a0; --blue:#7f95aa; --mute:#c9b6a6;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif; --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--wine);color:var(--cream);font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 22px}
+section{padding:56px 0}
+h2{font-family:var(--serif);font-weight:500;font-size:36px;line-height:1.05;color:var(--gold2);margin-bottom:8px}
+.eyebrow{font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.lead{color:var(--mute);margin-bottom:22px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5;border:0;margin:0}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0;overflow:hidden;
+  background:radial-gradient(120% 80% at 70% 10%,#8a3a2a 0%,#5a1a24 40%,#2b0f15 100%)}
+.hero .photo{position:absolute;inset:0;background-size:cover;background-position:50% 18%;opacity:0;transition:opacity .8s}
+.hero .photo.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,15,21,.15) 0%,rgba(43,15,21,.05) 30%,rgba(43,15,21,.78) 72%,var(--wine) 100%)}
+.hero .in{position:relative;z-index:2;width:100%;padding:0 22px 44px;max-width:560px;margin:0 auto}
+.hero .small{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold2);margin-bottom:6px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(76px,26vw,128px);line-height:.9;color:var(--cream);font-style:italic;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero .sub{font-family:var(--serif);font-size:25px;color:var(--gold2);margin:10px 0 18px}
+.when{display:inline-block;border:1px solid rgba(226,200,143,.55);padding:9px 16px;border-radius:2px;font-size:15px;letter-spacing:.04em;margin-bottom:22px;background:rgba(43,15,21,.45);backdrop-filter:blur(4px)}
+.when.ph{border-style:dashed}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;border:0;font:600 15px var(--sans);letter-spacing:.04em;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn.gold{background:var(--gold);color:#2b0f15}
+.btn.gold:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid rgba(226,200,143,.6)}
+.btn.ghost:hover{background:rgba(226,200,143,.1)}
+.btn.sm{min-height:42px;padding:0 18px;font-size:14px}
+.hero .btn{display:flex;width:100%}
+
+/* detail cards */
+.cards{display:grid;gap:14px}
+.card{background:linear-gradient(160deg,var(--wine2),#2f1017);border:1px solid rgba(201,161,90,.28);border-radius:6px;padding:20px}
+.card .k{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.card .v{font-family:var(--serif);font-size:30px;line-height:1.1;margin:4px 0 2px;color:var(--cream)}
+.card .d{color:var(--mute);font-size:14.5px;margin-bottom:12px}
+.card .btn{margin-top:4px}
+.ph-text{border-bottom:1px dashed var(--gold)}
+
+/* timeline */
+.tl{list-style:none;position:relative;margin:6px 0 24px;padding-left:0}
+.tl li{position:relative;display:grid;grid-template-columns:100px 1fr;gap:14px;padding:0 0 22px 0}
+.tl li::before{content:"";position:absolute;left:108px;top:8px;bottom:-2px;width:1px;background:rgba(201,161,90,.4)}
+.tl li:last-child::before{display:none}
+.tl li::after{content:"";position:absolute;left:104px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.tl .t{font-family:var(--serif);font-size:28px;line-height:1;color:var(--gold2);text-align:right;padding-top:2px}
+.tl .t small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.tl .x{padding-left:14px}
+.tl .x b{display:block;font-weight:600;margin-bottom:2px}
+.tl .x span{color:var(--mute);font-size:14.5px}
+.tl .x .btn{margin-top:8px}
+
+/* stay */
+.stay{background:linear-gradient(160deg,var(--burg),#4a1520);border-radius:6px;padding:26px 22px;border:1px solid rgba(226,200,143,.3)}
+.stay .big{display:flex;gap:26px;margin:14px 0 4px}
+.stay .big div{font-family:var(--serif);font-size:56px;line-height:.9;color:var(--gold2)}
+.stay .big span{display:block;font-family:var(--sans);font-size:12.5px;letter-spacing:.06em;color:var(--cream);margin-top:6px;line-height:1.3}
+
+/* dress */
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 22px}
+.sw i{display:flex;flex-direction:column;align-items:center;gap:6px;font-style:normal;font-size:11.5px;color:var(--mute);letter-spacing:.04em}
+.sw i b{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:4px 22px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 62%;max-width:250px;aspect-ratio:3/4.4;scroll-snap-align:center;border-radius:4px;overflow:hidden;background:linear-gradient(160deg,#5a1a24,#8a3a2a);border:1px solid rgba(201,161,90,.3)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.tips{list-style:none;margin-top:6px}
+.tips li{padding:10px 0 10px 22px;position:relative;border-top:1px solid rgba(201,161,90,.18);color:var(--cream);font-size:15px}
+.tips li::before{content:"✦";position:absolute;left:0;top:10px;color:var(--gold);font-size:12px}
+
+/* form */
+.form{background:var(--paper);color:var(--ink);border-radius:8px;padding:26px 20px 24px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.form h2{color:var(--burg)}
+.form .lead{color:#6b5448}
+.f{margin:20px 0}
+.f>label,.f>.l{display:block;font-weight:600;font-size:14.5px;margin-bottom:9px}
+.f .hint{font-weight:400;color:#7a6659}
+input[type=text],input[type=number],textarea{width:100%;font:500 16px var(--sans);color:var(--ink);background:#fbf5ec;border:1.5px solid #cdb8a2;border-radius:6px;padding:13px 14px;outline:none;transition:border .2s}
+input:focus,textarea:focus{border-color:var(--burg)}
+textarea{min-height:92px;resize:vertical}
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%;margin:0}
+.opt span{display:flex;align-items:center;min-height:48px;padding:10px 14px;border:1.5px solid #cdb8a2;border-radius:6px;background:#fbf5ec;font-weight:500;font-size:15px;line-height:1.25;transition:all .15s}
+.opt input:checked+span{background:var(--burg);border-color:var(--burg);color:var(--cream)}
+.opt input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.stepper{display:flex;align-items:center;gap:0;width:max-content}
+.stepper button{width:48px;height:48px;border:1.5px solid #cdb8a2;background:#fbf5ec;font-size:24px;color:var(--burg);cursor:pointer}
+.stepper button:first-child{border-radius:6px 0 0 6px}.stepper button:last-child{border-radius:0 6px 6px 0}
+.stepper input{width:64px;height:48px;text-align:center;border-radius:0;border-left:0;border-right:0;padding:0;-moz-appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none}
+.cond{display:none}.cond.show{display:block}
+.err{color:#a1261f;font-weight:600;font-size:14.5px;margin-top:10px;min-height:20px}
+.form .btn{width:100%;background:var(--burg);color:var(--cream)}
+.form .btn:disabled{opacity:.6}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.thanks{text-align:center;padding:14px 4px}
+.thanks h2{margin-bottom:10px}
+.thanks p{color:#5a4338;margin-bottom:16px}
+.thanks .btn{width:auto;background:transparent;color:var(--burg);border:1.5px solid var(--burg)}
+
+/* gifts */
+.gift{border:1px solid rgba(201,161,90,.3);border-radius:6px;padding:18px;margin-bottom:12px;background:rgba(58,20,28,.55)}
+.gift .k{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.gift .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.gift .val{font-family:var(--serif);font-size:25px;line-height:1.15;word-break:break-all}
+.gift .val.addr{font-family:var(--sans);font-size:13.5px;line-height:1.4;color:var(--cream)}
+.gift .sub{color:var(--mute);font-size:13.5px;margin-top:4px}
+.copy{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(226,200,143,.6);background:transparent;color:var(--gold2);font:600 13.5px var(--sans);cursor:pointer;transition:all .2s}
+.copy.ok{background:var(--gold);color:#2b0f15;border-color:var(--gold)}
+.gift .row.col{flex-direction:column;align-items:stretch}
+.gift .row.col .copy{align-self:flex-start}
+footer{padding:44px 0 70px;text-align:center;color:var(--mute);font-family:var(--serif);font-style:italic;font-size:20px}
+footer b{display:block;font-size:34px;color:var(--gold2);font-weight:500;margin-bottom:6px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (min-width:700px){.hero h1{font-size:140px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="photo" id="heroPhoto"></div>
+  <div class="in">
+    <div class="small">Приглашение</div>
+    <h1>Саша</h1>
+    <div class="sub">день рождения в горах Бедугула</div>
+    <div class="when" id="heroWhen"></div>
+    <a class="btn gold" href="#rsvp">Ответить на приглашение</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="rv">
+  <div class="eyebrow">Детали</div>
+  <h2>Когда и где</h2>
+  <p class="lead">Тёплый вечер среди гор, сосен и свечей. Будем рады видеть вас.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="k">Дата</div>
+      <div class="v" data-date></div>
+      <div class="d">Сбор гостей <b data-cfg="gatherTime"></b></div>
+    </div>
+    <div class="card">
+      <div class="k">Место</div>
+      <div class="v" data-cfg="venueName"></div>
+      <div class="d" data-cfg="venueNote"></div>
+      <a class="btn gold sm" id="venueBtn" target="_blank" rel="noopener">Открыть на карте</a>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="rv">
+  <div class="eyebrow">Как добраться</div>
+  <h2>Трансфер туда и обратно</h2>
+  <p class="lead">Можно не думать о дороге: мы отвезём вас и вернём обратно.</p>
+  <ul class="tl">
+    <li>
+      <div class="t"><small>Выезд</small><span data-cfg="transferThereTime"></span></div>
+      <div class="x"><b>Трансфер туда</b><span>Отправление отсюда:</span><br>
+        <a class="btn ghost sm" id="transferBtn" target="_blank" rel="noopener">Открыть на карте</a></div>
+    </li>
+    <li>
+      <div class="t"><small>Сбор</small><span data-cfg="gatherTime" style="font-size:24px"></span></div>
+      <div class="x"><b>Встречаемся на месте</b><span data-cfg="venueName"></span></div>
+    </li>
+    <li>
+      <div class="t"><small>Обратно</small><span data-cfg="transferBackTime"></span></div>
+      <div class="x"><b>Трансфер обратно</b><span>Отправление с места праздника</span></div>
+    </li>
+  </ul>
+</section>
+
+<hr class="rule">
+
+<section class="rv">
+  <div class="stay">
+    <div class="eyebrow">Можно остаться</div>
+    <h2 style="color:var(--cream)">Ночёвка и второй день с баней</h2>
+    <div class="big">
+      <div>5<span>спален в доме</span></div>
+      <div>20<span>декабря: второй день с баней</span></div>
+    </div>
+    <p style="margin-top:14px;color:var(--cream)"><b data-cfg="stayNote"></b>. Если хочется продлить праздник, оставайтесь с ночёвкой. Отметьте это в анкете ниже.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="rv">
+  <div class="eyebrow">Дресс-код</div>
+  <h2>Это Бедугул: берите тёплое</h2>
+  <p class="lead">В горах вечером прохладно, поэтому тёплая одежда приветствуется. Настроение: бархат, мех, вязка и немного золота, как на бохо-показе.</p>
+  <div class="sw">
+    <i><b style="background:#6b1f2e"></b>бордо</i>
+    <i><b style="background:#b4552d"></b>ржавый</i>
+    <i><b style="background:#d9a8a0"></b>пыльная роза</i>
+    <i><b style="background:#7f95aa"></b>пыльный голубой</i>
+    <i><b style="background:#5b3a2a"></b>шоколад</i>
+    <i><b style="background:#c9a15a"></b>золото</i>
+  </div>
+  <div class="gal" id="gal" aria-label="Примеры образов"></div>
+  <ul class="tips">
+    <li>Ей: бархатные топы на запах и юбки, меховые куртки, кружево, блёстки, леопард с большим вязаным кардиганом.</li>
+    <li>Ему: вельветовые пиджаки, крупная вязка, широкие брюки со складками в коричневом, сером и бордовом.</li>
+    <li>Тёплый слой сверху пригодится всем: вечером на улице свежо.</li>
+  </ul>
+</section>
+
+<hr class="rule">
+
+<section id="rsvp" class="rv">
+  <div class="form" id="formBox">
+    <div class="eyebrow" style="color:var(--rust)">Ответ на приглашение</div>
+    <h2>Будете ли вы?</h2>
+    <p class="lead">Займёт минуту. Ответ можно будет изменить: просто заполните анкету ещё раз с тем же именем.</p>
+
+    <div id="formBody">
+      <div class="f">
+        <label for="name">Ваше имя</label>
+        <input id="name" type="text" autocomplete="name" maxlength="80" placeholder="Например, Анна Иванова">
+      </div>
+
+      <div class="f">
+        <div class="l">Придёте ли вы?</div>
+        <div class="opts" id="attend">
+          <label class="opt"><input type="radio" name="attend" value="yes"><span>Да, приду</span></label>
+          <label class="opt"><input type="radio" name="attend" value="maybe"><span>Пока не знаю</span></label>
+          <label class="opt"><input type="radio" name="attend" value="no"><span>К сожалению, нет</span></label>
+        </div>
+      </div>
+
+      <div class="cond" id="more">
+        <div class="f">
+          <div class="l">Сколько вас будет? <span class="hint">(включая вас)</span></div>
+          <div class="stepper">
+            <button type="button" id="gm" aria-label="Меньше">−</button>
+            <input id="guests" type="number" inputmode="numeric" min="1" max="20" value="1">
+            <button type="button" id="gp" aria-label="Больше">+</button>
+          </div>
+        </div>
+
+        <div class="f">
+          <div class="l">Останетесь на ночёвку и второй день с баней?</div>
+          <div class="opts two" id="stay">
+            <label class="opt"><input type="radio" name="stay" value="yes"><span>Да, останусь</span></label>
+            <label class="opt"><input type="radio" name="stay" value="no"><span>Нет</span></label>
+          </div>
+        </div>
+
+        <div class="f">
+          <div class="l">Нужен ли трансфер?</div>
+          <div class="opts" id="transfer">
+            <label class="opt"><input type="radio" name="transfer" value="both"><span>Да, туда и обратно</span></label>
+            <label class="opt"><input type="radio" name="transfer" value="there"><span>Только туда</span></label>
+            <label class="opt"><input type="radio" name="transfer" value="back"><span>Только обратно</span></label>
+            <label class="opt"><input type="radio" name="transfer" value="none"><span>Не нужен, доберусь сам</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="f">
+        <label for="comment">Комментарий <span class="hint">(по желанию)</span></label>
+        <textarea id="comment" maxlength="1000" placeholder="Аллергии, пожелания, с кем приедете…"></textarea>
+      </div>
+
+      <input class="hp" id="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" id="send" type="button">Отправить ответ</button>
+      <div class="err" id="err" role="alert"></div>
+    </div>
+
+    <div class="thanks" id="thanks" style="display:none">
+      <h2>Спасибо!</h2>
+      <p id="thanksText">Ваш ответ получен.</p>
+      <button class="btn" id="again" type="button">Изменить ответ</button>
+    </div>
+  </div>
+</section>
+
+<section class="rv">
+  <div class="eyebrow">Подарок</div>
+  <h2>Подарок можно отправить</h2>
+  <p class="lead">Лучший подарок — ваше присутствие. А если хочется порадовать Сашу, вот удобные способы.</p>
+
+  <div class="gift">
+    <div class="k">Индонезийская карта · OCBC</div>
+    <div class="row"><div><div class="val" data-cfg="ocbcNumber"></div><div class="sub" data-cfg="ocbcHolder"></div></div>
+      <button class="copy" data-copy="ocbcNumber">Копировать</button></div>
+  </div>
+  <div class="gift">
+    <div class="k">Т-Банк (Тинькофф) · по номеру</div>
+    <div class="row"><div class="val" data-cfg="tbankPhone"></div>
+      <button class="copy" data-copy="tbankPhone">Копировать</button></div>
+  </div>
+  <div class="gift">
+    <div class="k">Крипта · USDT</div>
+    <div class="sub" style="margin:0 0 8px">Сеть: <span data-cfg="usdtNetwork"></span></div>
+    <div class="row col"><div class="val addr" data-cfg="usdtAddress"></div>
+      <button class="copy" data-copy="usdtAddress">Копировать адрес</button></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rv">
+  <b>До встречи в горах</b>
+  Саша
+</footer>
+
+<script src="/config.js"></script>
+<script>
+(function(){
+  var C = window.INVITE || {};
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  // fill text from config
+  $$('[data-cfg]').forEach(function(el){ el.textContent = C[el.getAttribute('data-cfg')] || ''; });
+  var isPh = !C.date || /^\s*\[/.test(C.date);
+  $$('[data-date]').forEach(function(el){ el.textContent = C.date; if(isPh) el.classList.add('ph-text'); });
+  var w = $('#heroWhen');
+  w.textContent = C.date + ' · Бедугул, Бали';
+  if(isPh) w.classList.add('ph');
+  $('#venueBtn').href = C.venueMapUrl;
+  $('#transferBtn').href = C.transferMapUrl;
+
+  // hero photo with graceful fallback
+  var hp = new Image();
+  hp.onload = function(){ var el=$('#heroPhoto'); el.style.backgroundImage='url(img/sasha.jpg)'; el.classList.add('on'); };
+  hp.src = 'img/sasha.jpg';
+
+  // gallery: only tiles whose image exists
+  var gal = $('#gal'), shown = 0;
+  for (var i=1;i<=(C.refCount||9);i++){
+    (function(n){
+      var im = new Image();
+      im.onload = function(){ var f=document.createElement('figure'); im.alt='Пример образа '+n; im.loading='lazy'; f.appendChild(im); gal.appendChild(f); shown++; };
+      im.src = 'img/ref'+n+'.jpg';
+    })(i);
+  }
+  // keep gallery order stable (images may load out of order)
+  var order = [];
+  setTimeout(function(){
+    var figs = $$('figure',gal).sort(function(a,b){return parseInt(a.firstChild.src.match(/ref(\d+)/)[1])-parseInt(b.firstChild.src.match(/ref(\d+)/)[1])});
+    figs.forEach(function(f){gal.appendChild(f)});
+    if(!figs.length) gal.style.display='none';
+  }, 2500);
+
+  // copy buttons
+  function copyText(t){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function(res,rej){
+      var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+      ta.focus(); ta.select(); try{ document.execCommand('copy') ? res() : rej(); }catch(e){rej(e)} document.body.removeChild(ta);
+    });
+  }
+  $$('.copy').forEach(function(b){
+    var label = b.textContent;
+    b.addEventListener('click', function(){
+      var val = C[b.getAttribute('data-copy')] || '';
+      copyText(val).then(function(){ b.textContent='Скопировано'; b.classList.add('ok'); }, function(){ b.textContent='Выделите вручную'; })
+      .then(function(){ setTimeout(function(){ b.textContent=label; b.classList.remove('ok'); }, 1800); });
+    });
+  });
+
+  // reveal on scroll
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.08});
+    $$('.rv').forEach(function(el){io.observe(el)});
+  } else { $$('.rv').forEach(function(el){el.classList.add('in')}); }
+
+  // RSVP
+  var more = $('#more');
+  function val(name){ var r=document.querySelector('input[name='+name+']:checked'); return r ? r.value : ''; }
+  $$('input[name=attend]').forEach(function(r){ r.addEventListener('change', function(){ more.classList.toggle('show', val('attend')!=='no'); }); });
+  var g = $('#guests');
+  $('#gm').onclick = function(){ g.value = Math.max(1,(parseInt(g.value,10)||1)-1); };
+  $('#gp').onclick = function(){ g.value = Math.min(20,(parseInt(g.value,10)||1)+1); };
+  var saved = {}; try{ saved = JSON.parse(localStorage.getItem('sasha_rsvp')||'{}'); }catch(e){}
+  if (saved.name) $('#name').value = saved.name;
+
+  $('#send').onclick = function(){
+    var err = $('#err'); err.textContent='';
+    var name = $('#name').value.trim(), attend = val('attend');
+    if(!name){ err.textContent='Напишите, пожалуйста, ваше имя'; $('#name').focus(); return; }
+    if(!attend){ err.textContent='Выберите, придёте ли вы'; return; }
+    var stay = val('stay'), transfer = val('transfer');
+    if(attend!=='no'){
+      if(!stay){ err.textContent='Выберите, останетесь ли на ночёвку'; return; }
+      if(!transfer){ err.textContent='Выберите, нужен ли трансфер'; return; }
+    }
+    var body = { name:name, attend:attend, stay:stay, transfer:transfer, guests:parseInt(g.value,10)||1, comment:$('#comment').value.trim(), website:$('#website').value };
+    var btn = $('#send'); btn.disabled = true; btn.textContent='Отправляем…';
+    fetch('/api/rsvp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
+      .then(function(x){
+        if(!x.ok) throw new Error(x.j && x.j.error || 'Не удалось отправить');
+        try{ localStorage.setItem('sasha_rsvp', JSON.stringify({name:name})); }catch(e){}
+        var t = attend==='yes' ? 'Ура, ждём вас, '+name+'! Ваш ответ получен.' : attend==='maybe' ? 'Спасибо, '+name+'! Когда определитесь, просто заполните анкету ещё раз с тем же именем.' : 'Спасибо, '+name+', что ответили. Нам будет вас не хватать.';
+        $('#thanksText').textContent = t;
+        $('#formBody').style.display='none'; $('#thanks').style.display='block';
+        $('#formBox').scrollIntoView({behavior:'smooth',block:'start'});
+      })
+      .catch(function(e){ err.textContent = (e && e.message) || 'Не удалось отправить, попробуйте ещё раз'; })
+      .then(function(){ btn.disabled=false; btn.textContent='Отправить ответ'; });
+  };
+  $('#again').onclick = function(){ $('#thanks').style.display='none'; $('#formBody').style.display='block'; };
+})();
+</script>
+</body>
+</html>
