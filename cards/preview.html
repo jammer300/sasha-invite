@@ -1,0 +1,133 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>
+@font-face{font-family:"Cormorant SC";src:url("webfonts/CormorantSC-Regular.woff2") format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Cormorant SC";src:url("webfonts/CormorantSC-Medium.woff2") format("woff2");font-weight:500;font-display:block}
+@font-face{font-family:"Cormorant Garamond";src:url("webfonts/CormorantGaramond-VariableFont_wght.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:block}
+@font-face{font-family:"Cormorant Garamond";src:url("webfonts/CormorantGaramond-Italic-VariableFont_wght.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:block}
+*{box-sizing:border-box}
+:root{--burg:#6b0f1a;--deep:#4a0a12;--cream:#f4ead9}
+.pc{position:relative;width:63mm;height:88mm;overflow:hidden;flex:none;color:var(--burg);
+  background:#f3e8d6 url("webfonts/card-bg-front.jpg") center/100% 100% no-repeat;}
+.pc .fr{position:absolute;inset:2.6mm;border:.25mm solid rgba(107,15,26,.55);pointer-events:none;z-index:2}
+.pc .fr::before{content:"";position:absolute;inset:.8mm;border:.15mm solid rgba(107,15,26,.32)}
+.pc .cn{position:absolute;width:5.5mm;height:5.5mm;z-index:3;color:var(--burg)}
+.pc .cn svg{width:100%;height:100%;display:block}
+.pc .cn.tl{left:3.4mm;top:3.4mm}.pc .cn.tr{right:3.4mm;top:3.4mm;transform:scaleX(-1)}
+.pc .cn.bl{left:3.4mm;bottom:3.4mm;transform:scaleY(-1)}.pc .cn.br{right:3.4mm;bottom:3.4mm;transform:scale(-1)}
+.pc .in{position:absolute;inset:0;z-index:4;padding:7.5mm 7mm 7mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pc .cat{display:flex;align-items:center;gap:1.4mm;font-family:"Cormorant SC",serif;font-weight:500;font-size:3.1mm;letter-spacing:.28em;padding-left:.28em;text-transform:uppercase;color:var(--burg)}
+.pc .cat .ic{width:4mm;height:4mm;display:block}
+.pc .cat .ic svg{width:100%;height:100%;display:block}
+.pc .caten{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:2.9mm;margin-top:.4mm;opacity:.8;letter-spacing:.04em}
+.pc .orn{display:flex;align-items:center;justify-content:center;gap:1.6mm;width:100%;margin-top:2.2mm}
+.pc .orn .ln{height:.2mm;flex:1;background:linear-gradient(90deg,transparent,rgba(107,15,26,.65))}
+.pc .orn .ln.r{background:linear-gradient(90deg,rgba(107,15,26,.65),transparent)}
+.pc .orn svg{width:8mm;height:auto}
+.pc .body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:1mm 0}
+.pc .ru{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:5.6mm;line-height:1.16;color:#4d0b14;text-wrap:balance}
+.pc .ru.sm{font-size:5mm}
+.pc .en{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:3.8mm;line-height:1.2;margin-top:3mm;color:var(--burg);opacity:.9;text-wrap:balance}
+.pc .foot{width:100%;display:flex;flex-direction:column;align-items:center;gap:1.2mm;min-height:9mm;justify-content:flex-end}
+.pc .num{font-family:"Cormorant SC",serif;font-size:2.7mm;letter-spacing:.25em;padding-left:.25em;opacity:.7}
+.pc .ans{transform:rotate(180deg);font-family:"Cormorant Garamond",serif;font-size:2.9mm;line-height:1.15;opacity:.85}
+.pc .ans b{font-weight:600}
+.pc .ans i{font-style:italic;opacity:.85}
+
+/* back */
+.bk{position:relative;width:63mm;height:88mm;overflow:hidden;flex:none;color:#f1e3cf;
+  background:#4a0a12 url("webfonts/card-bg-back.jpg") center/100% 100% no-repeat;}
+.bk .fr{position:absolute;inset:3mm;border:.25mm solid rgba(241,227,207,.6);z-index:2}
+.bk .fr::before{content:"";position:absolute;inset:.8mm;border:.15mm solid rgba(241,227,207,.32)}
+.bk .cn{position:absolute;width:5.5mm;height:5.5mm;z-index:3;color:#f1e3cf;opacity:.85}
+.bk .cn svg{width:100%;height:100%;display:block}
+.bk .cn.tl{left:3.8mm;top:3.8mm}.bk .cn.tr{right:3.8mm;top:3.8mm;transform:scaleX(-1)}
+.bk .cn.bl{left:3.8mm;bottom:3.8mm;transform:scaleY(-1)}.bk .cn.br{right:3.8mm;bottom:3.8mm;transform:scale(-1)}
+.bk .in{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8mm 6mm}
+.bk .seal{width:19mm;height:19mm;filter:drop-shadow(0 1mm 1.5mm rgba(10,0,2,.5))}
+.bk .seal svg{width:100%;height:100%;display:block}
+.bk .t{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:7.4mm;line-height:1.05;margin-top:5mm;color:#f4ead9}
+.bk .orn{display:flex;align-items:center;justify-content:center;gap:1.6mm;width:70%;margin-top:3mm;color:#e8d3b5}
+.bk .orn .ln{height:.2mm;flex:1;background:linear-gradient(90deg,transparent,rgba(232,211,181,.7))}
+.bk .orn .ln.r{background:linear-gradient(90deg,rgba(232,211,181,.7),transparent)}
+.bk .orn svg{width:8mm;height:auto}
+.bk .d{font-family:"Cormorant SC",serif;font-weight:500;font-size:3.3mm;letter-spacing:.32em;padding-left:.32em;margin-top:2.6mm;color:#ecd9bd}
+.bk .p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:3.1mm;margin-top:1.2mm;color:#e8d3b5;opacity:.85}
+
+html,body{margin:0;background:#3a070e}
+.wrap{width:1500px;min-height:100vh;padding:56px 60px 56px;background:
+  radial-gradient(120% 70% at 50% 0%,rgba(255,190,170,.10),transparent 60%),
+  repeating-linear-gradient(90deg,#3d0810 0px,#560b16 22px,#741322 46px,#8a1a2a 62px,#6d1020 80px,#4c0a14 104px,#3a070e 120px),#4a0a12;position:relative}
+.wrap:before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 45%,transparent 40%,rgba(20,2,5,.55) 100%)}
+.hd{position:relative;text-align:center;color:#f4ead9;margin-bottom:40px}
+.hd .t{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:72px;line-height:1.05}
+.hd .s{font-family:"Cormorant SC",serif;font-weight:500;font-size:22px;letter-spacing:.36em;padding-left:.36em;margin-top:8px;color:#ecd9bd}
+.grid{position:relative;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;width:1380px;margin:0 auto}
+.sc{width:315px;height:440px;position:relative;box-shadow:0 18px 40px rgba(10,0,2,.55),0 3px 8px rgba(10,0,2,.35);border-radius:10px;overflow:hidden}
+.sc > div{transform:scale(1.3228);transform-origin:top left}
+.lbl{position:relative;text-align:center;margin-top:34px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:26px;color:#e8d3b5}
+</style></head><body><div class="wrap"><div class="hd"><div class="t">Sasha Shemet’s Birthday</div><div class="s">Карточки для игры · Game cards · 19 · 12 · 2026</div></div>
+<div class="grid"><div class="sc"><div class="pc" data-cat="talk"><div class="fr"></div><span class="cn tl"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn tr"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn bl"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn br"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+<div class="in">
+  <div class="cat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h12v8h-6l-3.5 3v-3h-2.5z"/><path d="M17.5 8.5h3v7h-2v2.5l-3-2.5h-4"/></svg></span><span>Поговорим</span></div>
+  <div class="caten">Let’s talk</div>
+  <div class="orn"><span class="ln"></span><svg width="46" height="12" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 7c6 0 8-5 12-5s3 6-1 5 0-5 4-4"/><path d="M44 7c-6 0-8-5-12-5s-3 6 1 5 0-5-4-4"/><path d="M23 2.5 26 7l-3 4.5L20 7z" fill="currentColor" stroke="none"/></svg><span class="ln r"></span></div>
+  <div class="body"><div class="ru">Какой момент этого года ты бы прожил ещё раз?</div><div class="en">Which moment of this year would you live through again?</div></div>
+  <div class="foot"><div class="num">01</div></div>
+</div></div></div><div class="sc"><div class="pc" data-cat="sasha"><div class="fr"></div><span class="cn tl"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn tr"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn bl"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn br"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+<div class="in">
+  <div class="cat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7.5 2.4C19.5 15.6 12 20 12 20z"/></svg></span><span>Про Сашу</span></div>
+  <div class="caten">About Sasha</div>
+  <div class="orn"><span class="ln"></span><svg width="46" height="12" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 7c6 0 8-5 12-5s3 6-1 5 0-5 4-4"/><path d="M44 7c-6 0-8-5-12-5s-3 6 1 5 0-5-4-4"/><path d="M23 2.5 26 7l-3 4.5L20 7z" fill="currentColor" stroke="none"/></svg><span class="ln r"></span></div>
+  <div class="body"><div class="ru">Какое одно слово лучше всего описывает Сашу?</div><div class="en">Which single word best describes Sasha?</div></div>
+  <div class="foot"><div class="num">16</div></div>
+</div></div></div><div class="sc"><div class="pc" data-cat="riddle"><div class="fr"></div><span class="cn tl"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn tr"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn bl"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn br"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+<div class="in">
+  <div class="cat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><path d="M8.8 8.8a1.8 1.8 0 1 1 2.4 1.8c-.5.2-.7.6-.7 1.1"/><circle cx="10.5" cy="13.3" r=".4" fill="currentColor"/></svg></span><span>Загадка</span></div>
+  <div class="caten">Riddle</div>
+  <div class="orn"><span class="ln"></span><svg width="46" height="12" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 7c6 0 8-5 12-5s3 6-1 5 0-5 4-4"/><path d="M44 7c-6 0-8-5-12-5s-3 6 1 5 0-5-4-4"/><path d="M23 2.5 26 7l-3 4.5L20 7z" fill="currentColor" stroke="none"/></svg><span class="ln r"></span></div>
+  <div class="body"><div class="ru">Меня зажигают, чтобы вечер стал теплее и красивее, а я от этого понемногу таю.</div><div class="en">They light me to make the evening warmer and lovelier, and I slowly melt because of it.</div></div>
+  <div class="foot"><div class="ans"><b>Свеча</b> · <i>A candle</i></div><div class="num">25</div></div>
+</div></div></div><div class="sc"><div class="pc" data-cat="dare"><div class="fr"></div><span class="cn tl"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn tr"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn bl"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn br"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+<div class="in">
+  <div class="cat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l-1 6a4 4 0 0 1-8 0z"/><path d="M12 14v5M8.5 19.5h7"/><path d="M7 6H4.5a2.5 2.5 0 0 0 3 3M17 6h2.5a2.5 2.5 0 0 1-3 3"/></svg></span><span>Задание</span></div>
+  <div class="caten">Challenge</div>
+  <div class="orn"><span class="ln"></span><svg width="46" height="12" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 7c6 0 8-5 12-5s3 6-1 5 0-5 4-4"/><path d="M44 7c-6 0-8-5-12-5s-3 6 1 5 0-5-4-4"/><path d="M23 2.5 26 7l-3 4.5L20 7z" fill="currentColor" stroke="none"/></svg><span class="ln r"></span></div>
+  <div class="body"><div class="ru">Произнеси тост без слова «счастье».</div><div class="en">Give a toast without using the word “happiness”.</div></div>
+  <div class="foot"><div class="num">31</div></div>
+</div></div></div><div class="sc"><div class="pc" data-cat="talk"><div class="fr"></div><span class="cn tl"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn tr"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn bl"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn br"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+<div class="in">
+  <div class="cat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h12v8h-6l-3.5 3v-3h-2.5z"/><path d="M17.5 8.5h3v7h-2v2.5l-3-2.5h-4"/></svg></span><span>Поговорим</span></div>
+  <div class="caten">Let’s talk</div>
+  <div class="orn"><span class="ln"></span><svg width="46" height="12" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 7c6 0 8-5 12-5s3 6-1 5 0-5 4-4"/><path d="M44 7c-6 0-8-5-12-5s-3 6 1 5 0-5-4-4"/><path d="M23 2.5 26 7l-3 4.5L20 7z" fill="currentColor" stroke="none"/></svg><span class="ln r"></span></div>
+  <div class="body"><div class="ru">Если бы этот год был книгой, как называлась бы его глава?</div><div class="en">If this year were a book, what would its chapter be called?</div></div>
+  <div class="foot"><div class="num">06</div></div>
+</div></div></div><div class="sc"><div class="pc" data-cat="riddle"><div class="fr"></div><span class="cn tl"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn tr"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn bl"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn br"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+<div class="in">
+  <div class="cat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><path d="M8.8 8.8a1.8 1.8 0 1 1 2.4 1.8c-.5.2-.7.6-.7 1.1"/><circle cx="10.5" cy="13.3" r=".4" fill="currentColor"/></svg></span><span>Загадка</span></div>
+  <div class="caten">Riddle</div>
+  <div class="orn"><span class="ln"></span><svg width="46" height="12" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 7c6 0 8-5 12-5s3 6-1 5 0-5 4-4"/><path d="M44 7c-6 0-8-5-12-5s-3 6 1 5 0-5-4-4"/><path d="M23 2.5 26 7l-3 4.5L20 7z" fill="currentColor" stroke="none"/></svg><span class="ln r"></span></div>
+  <div class="body"><div class="ru">Меня режут на куски, и все только рады. А ещё на мне часто горят свечи.</div><div class="en">I’m cut into pieces, and everyone is delighted. Candles often burn on top of me, too.</div></div>
+  <div class="foot"><div class="ans"><b>Торт</b> · <i>A cake</i></div><div class="num">27</div></div>
+</div></div></div><div class="sc"><div class="bk"><div class="fr"></div><span class="cn tl"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn tr"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn bl"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="cn br"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+<div class="in"><div class="seal"><svg viewBox="0 0 100 100">
+      <defs>
+        <radialGradient id="wax" cx="38%" cy="32%" r="75%">
+          <stop offset="0" stop-color="#a3232f"/>
+          <stop offset=".45" stop-color="#7e1220"/>
+          <stop offset="1" stop-color="#4e0810"/>
+        </radialGradient>
+        <radialGradient id="waxin" cx="40%" cy="35%" r="70%">
+          <stop offset="0" stop-color="#7a1120"/>
+          <stop offset="1" stop-color="#5a0b15"/>
+        </radialGradient>
+      </defs>
+      <path fill="url(#wax)" d="M50 3c6 0 9 4 14 4s8-3 13 0 4 7 8 10 8 2 10 7-1 8 1 13 5 6 4 11-4 6-4 11 2 8-1 12-7 3-10 7-2 8-7 10-8-1-13 1-7 5-12 5-8-4-13-5-9 1-13-2-3-7-7-10-7-3-9-8 1-8 1-13-4-7-3-12 5-6 6-11-1-8 2-12 7-3 11-6 4-8 9-9 8 2 13 1 7-3 10-3z"/>
+      <circle cx="50" cy="50" r="33" fill="url(#waxin)" stroke="#3f060d" stroke-opacity=".55" stroke-width="1.2"/>
+      <circle cx="50" cy="50" r="30.5" fill="none" stroke="#b8404a" stroke-opacity=".35" stroke-width=".8"/>
+      <text x="50" y="63" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-weight="600" font-size="44" fill="#c9535c" fill-opacity=".55" transform="translate(.8,1)">А</text>
+      <text x="50" y="63" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-weight="600" font-size="44" fill="#4a0710">А</text>
+    </svg></div>
+<div class="t">Sasha Shemet’s<br>Birthday</div>
+<div class="orn"><span class="ln"></span><svg width="46" height="12" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 7c6 0 8-5 12-5s3 6-1 5 0-5 4-4"/><path d="M44 7c-6 0-8-5-12-5s-3 6 1 5 0-5-4-4"/><path d="M23 2.5 26 7l-3 4.5L20 7z" fill="currentColor" stroke="none"/></svg><span class="ln r"></span></div>
+<div class="d">19 · 12 · 2026</div>
+<div class="p">Bedugul, Bali</div>
+</div></div></div></div></div></body></html>
