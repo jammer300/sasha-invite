@@ -139,6 +139,8 @@ function serveStatic(req, res, url) {
   if (p === "/") p = "/index.html";
   if (p === "/admin") p = "/admin.html";
   if (p === "/menu") p = "/menu.html";
+  if (p === "/menu-ru") p = "/menu-ru.html";
+  if (p === "/menu-en") p = "/menu-en.html";
   if (p === "/favicon.ico" && !fs.existsSync(path.join(PUBLIC, "favicon.ico"))) { res.writeHead(204, { "Cache-Control": "public, max-age=604800" }); return res.end(); }
   const full = path.normalize(path.join(PUBLIC, p));
   if (!full.startsWith(PUBLIC) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) return send(res, 404, "Not found");
