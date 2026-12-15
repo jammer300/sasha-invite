@@ -168,6 +168,18 @@ footer b{display:block;font-size:34px;color:var(--gold2);font-weight:500;margin-
 .bl-s{font-size:12.5px;letter-spacing:.03em;margin-top:6px;opacity:.75}
 @media (max-width:420px){.bl-t{font-size:33px}}
 @media (max-width:380px){.big-link{grid-template-columns:48px 1fr;gap:13px;padding:20px 16px}.bl-ic{width:48px;height:48px}.bl-ic svg{width:28px;height:28px}.bl-t{font-size:30px}}
+/* idea of the evening */
+.idea{padding:40px 0 18px}
+.idea-card{position:relative;background:radial-gradient(120% 120% at 20% 0%,#f9f1e4 0%,#f3e8d6 55%,#eadcc6 100%);color:#4d0b14;border:1px solid rgba(226,200,143,.7);border-radius:8px;padding:34px 24px 30px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.idea-card::before{content:"";position:absolute;inset:7px;border-radius:4px;border:1px solid rgba(107,15,26,.3);pointer-events:none}
+.idea-k{font-family:var(--serif);font-size:13px;font-weight:600;letter-spacing:.36em;padding-left:.36em;text-transform:uppercase;color:#6b0f1a}
+.idea-h{font-family:var(--serif);font-style:italic;font-weight:600;font-size:42px;line-height:1.05;color:#6b0f1a;margin:8px 0 0}
+.idea-orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 16px;width:70%;color:#6b0f1a}
+.idea-orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(107,15,26,.65))}
+.idea-orn i.r{background:linear-gradient(90deg,rgba(107,15,26,.65),transparent)}
+.idea-card p{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.38;margin:0 0 12px;color:#3f0a12;text-wrap:pretty;text-align:left;hyphens:auto}
+.idea-card p.last{font-style:italic;font-weight:600;font-size:23px;color:#6b0f1a;margin:16px 0 0;text-align:center}
+@media (max-width:380px){.idea-card{padding:30px 18px 26px}.idea-h{font-size:38px}.idea-card p{font-size:20px}}
 </style>
 </head>
 <body>
@@ -187,6 +199,18 @@ footer b{display:block;font-size:34px;color:var(--gold2);font-weight:500;margin-
 </header>
 
 <main class="wrap">
+
+<section class="rv idea" id="idea">
+  <div class="idea-card">
+    <div class="idea-k">Идея вечера</div>
+    <h2 class="idea-h">Вечер разговоров</h2>
+    <div class="idea-orn" aria-hidden="true"><i></i><svg width="46" height="14" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 7c6 0 8-5 12-5s3 6-1 5 0-5 4-4"/><path d="M44 7c-6 0-8-5-12-5s-3 6 1 5 0-5-4-4"/><path d="M23 2.5 26 7l-3 4.5L20 7z" fill="currentColor" stroke="none"/></svg><i class="r"></i></div>
+    <p>У этого вечера нет программы — и это специально. Никаких ведущих, конкурсов и расписания.</p>
+    <p>Нам хочется собрать вечер настоящих разговоров: неспешных, честных, глубоких. Главная ценность сегодня — люди за столом и то, что рождается между ними.</p>
+    <p>Чем больше будет диалогов, тем удачнее получится вечер. Знакомьтесь, задавайте вопросы, спорьте, слушайте. А если разговор вдруг затихнет — на столе вас ждут карточки с вопросами.</p>
+    <p class="last">Давайте вместе сделаем его вечером интеллектуальных бесед.</p>
+  </div>
+</section>
 
 <section class="rv" id="party">
   <div class="party">
