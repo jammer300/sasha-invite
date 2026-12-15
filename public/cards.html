@@ -9,8 +9,6 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 
-@font-face{font-family:"Pinyon Script";src:url("/menu-assets/PinyonScript-Regular.woff2") format("woff2");font-display:block}
-@font-face{font-family:"Marck Script";src:url("/menu-assets/MarckScript-Regular.woff2") format("woff2");font-display:block}
 @font-face{font-family:"Cormorant SC";src:url("/menu-assets/CormorantSC-Regular.woff2") format("woff2");font-weight:400;font-display:block}
 @font-face{font-family:"Cormorant SC";src:url("/menu-assets/CormorantSC-Medium.woff2") format("woff2");font-weight:500;font-display:block}
 @font-face{font-family:"Cormorant Garamond";src:url("/menu-assets/CormorantGaramond-VariableFont_wght.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:block}
@@ -38,7 +36,7 @@
 .pc .body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:1mm 0}
 .pc .ru{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:5.6mm;line-height:1.16;color:#4d0b14;text-wrap:balance}
 .pc .ru.sm{font-size:5mm}
-.pc .en{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:3.7mm;line-height:1.2;margin-top:3mm;color:var(--burg);opacity:.82;text-wrap:balance}
+.pc .en{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:3.8mm;line-height:1.2;margin-top:3mm;color:var(--burg);opacity:.9;text-wrap:balance}
 .pc .foot{width:100%;display:flex;flex-direction:column;align-items:center;gap:1.2mm;min-height:9mm;justify-content:flex-end}
 .pc .num{font-family:"Cormorant SC",serif;font-size:2.7mm;letter-spacing:.25em;padding-left:.25em;opacity:.7}
 .pc .ans{transform:rotate(180deg);font-family:"Cormorant Garamond",serif;font-size:2.9mm;line-height:1.15;opacity:.85}
@@ -57,7 +55,7 @@
 .bk .in{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8mm 6mm}
 .bk .seal{width:19mm;height:19mm;filter:drop-shadow(0 1mm 1.5mm rgba(10,0,2,.5))}
 .bk .seal svg{width:100%;height:100%;display:block}
-.bk .t{font-family:"Pinyon Script",cursive;font-size:7.6mm;line-height:1.15;margin-top:5mm;color:#f4ead9}
+.bk .t{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:7.4mm;line-height:1.05;margin-top:5mm;color:#f4ead9}
 .bk .orn{display:flex;align-items:center;justify-content:center;gap:1.6mm;width:70%;margin-top:3mm;color:#e8d3b5}
 .bk .orn .ln{height:.2mm;flex:1;background:linear-gradient(90deg,transparent,rgba(232,211,181,.7))}
 .bk .orn .ln.r{background:linear-gradient(90deg,rgba(232,211,181,.7),transparent)}
@@ -72,8 +70,8 @@ body{color:#f4ead9;font-family:"Cormorant Garamond",Georgia,serif;-webkit-font-s
    repeating-linear-gradient(90deg,#3d0810 0px,#560b16 22px,#741322 46px,#8a1a2a 62px,#6d1020 80px,#4c0a14 104px,#3a070e 120px),#4a0a12;background-attachment:fixed}
 .hd{text-align:center;padding:34px 18px 8px}
 .hd .k{font-family:"Cormorant SC",serif;font-weight:500;font-size:13px;letter-spacing:.36em;padding-left:.36em;color:#ecd9bd}
-.hd .t{font-family:"Pinyon Script",cursive;font-size:58px;line-height:1.1;margin-top:6px}
-.hd .s{font-family:"Marck Script",cursive;font-size:24px;color:#ecd9bd;margin-top:2px}
+.hd .t{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:56px;line-height:1.05;margin-top:8px}
+.hd .s{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:25px;color:#ecd9bd;margin-top:4px}
 .hd p{max-width:560px;margin:14px auto 0;font-size:18px;line-height:1.35;color:#e8d3b5}
 .hd p i{display:block;font-size:16px;opacity:.8;margin-top:2px}
 .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:18px 12px 6px}
@@ -431,8 +429,8 @@ footer a{color:#ecd9bd}
       <path fill="url(#wax)" d="M50 3c6 0 9 4 14 4s8-3 13 0 4 7 8 10 8 2 10 7-1 8 1 13 5 6 4 11-4 6-4 11 2 8-1 12-7 3-10 7-2 8-7 10-8-1-13 1-7 5-12 5-8-4-13-5-9 1-13-2-3-7-7-10-7-3-9-8 1-8 1-13-4-7-3-12 5-6 6-11-1-8 2-12 7-3 11-6 4-8 9-9 8 2 13 1 7-3 10-3z"/>
       <circle cx="50" cy="50" r="33" fill="url(#waxin)" stroke="#3f060d" stroke-opacity=".55" stroke-width="1.2"/>
       <circle cx="50" cy="50" r="30.5" fill="none" stroke="#b8404a" stroke-opacity=".35" stroke-width=".8"/>
-      <text x="50" y="63" text-anchor="middle" font-family="Marck Script" font-size="44" fill="#c9535c" fill-opacity=".55" transform="translate(.8,1)">А</text>
-      <text x="50" y="63" text-anchor="middle" font-family="Marck Script" font-size="44" fill="#4a0710">А</text>
+      <text x="50" y="63" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-weight="600" font-size="44" fill="#c9535c" fill-opacity=".55" transform="translate(.8,1)">А</text>
+      <text x="50" y="63" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-weight="600" font-size="44" fill="#4a0710">А</text>
     </svg></div>
 <div class="t">Sasha Shemet’s<br>Birthday</div>
 <div class="orn"><span class="ln"></span><svg width="46" height="12" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 7c6 0 8-5 12-5s3 6-1 5 0-5 4-4"/><path d="M44 7c-6 0-8-5-12-5s-3 6 1 5 0-5-4-4"/><path d="M23 2.5 26 7l-3 4.5L20 7z" fill="currentColor" stroke="none"/></svg><span class="ln r"></span></div>
@@ -460,8 +458,8 @@ footer a{color:#ecd9bd}
       <path fill="url(#wax)" d="M50 3c6 0 9 4 14 4s8-3 13 0 4 7 8 10 8 2 10 7-1 8 1 13 5 6 4 11-4 6-4 11 2 8-1 12-7 3-10 7-2 8-7 10-8-1-13 1-7 5-12 5-8-4-13-5-9 1-13-2-3-7-7-10-7-3-9-8 1-8 1-13-4-7-3-12 5-6 6-11-1-8 2-12 7-3 11-6 4-8 9-9 8 2 13 1 7-3 10-3z"/>
       <circle cx="50" cy="50" r="33" fill="url(#waxin)" stroke="#3f060d" stroke-opacity=".55" stroke-width="1.2"/>
       <circle cx="50" cy="50" r="30.5" fill="none" stroke="#b8404a" stroke-opacity=".35" stroke-width=".8"/>
-      <text x="50" y="63" text-anchor="middle" font-family="Marck Script" font-size="44" fill="#c9535c" fill-opacity=".55" transform="translate(.8,1)">А</text>
-      <text x="50" y="63" text-anchor="middle" font-family="Marck Script" font-size="44" fill="#4a0710">А</text>
+      <text x="50" y="63" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-weight="600" font-size="44" fill="#c9535c" fill-opacity=".55" transform="translate(.8,1)">А</text>
+      <text x="50" y="63" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-weight="600" font-size="44" fill="#4a0710">А</text>
     </svg></div>
 <div class="t">Sasha Shemet’s<br>Birthday</div>
 <div class="orn"><span class="ln"></span><svg width="46" height="12" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 7c6 0 8-5 12-5s3 6-1 5 0-5 4-4"/><path d="M44 7c-6 0-8-5-12-5s-3 6 1 5 0-5-4-4"/><path d="M23 2.5 26 7l-3 4.5L20 7z" fill="currentColor" stroke="none"/></svg><span class="ln r"></span></div>
