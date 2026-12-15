@@ -148,9 +148,26 @@ footer b{display:block;font-size:34px;color:var(--gold2);font-weight:500;margin-
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 @media (min-width:700px){.hero h1{font-size:140px}}
-.reply{background:linear-gradient(160deg,var(--burg),#4a1520);border:1px solid rgba(226,200,143,.35);border-radius:8px;padding:30px 24px;text-align:center}
-.reply h2{color:var(--gold2)}
-.reply p{font-family:var(--serif);font-size:23px;line-height:1.35;color:var(--cream)}
+/* big links: menu & cards */
+.party{display:grid;gap:16px}
+.big-link{position:relative;display:grid;grid-template-columns:54px 1fr;align-items:center;gap:16px;min-height:132px;padding:22px 22px 22px 20px;border-radius:8px;text-decoration:none;overflow:hidden;transition:transform .18s,box-shadow .2s;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.big-link::before{content:"";position:absolute;inset:7px;border-radius:4px;pointer-events:none}
+.big-link:active{transform:scale(.985)}
+.big-link:hover{transform:translateY(-2px)}
+.bl-cream{color:#5a0d17;background:radial-gradient(120% 120% at 20% 0%,#f9f1e4 0%,#f3e8d6 55%,#eadcc6 100%);border:1px solid rgba(226,200,143,.7)}
+.bl-cream::before{border:1px solid rgba(107,15,26,.35)}
+.bl-wine{color:var(--cream);background:radial-gradient(120% 120% at 80% 0%,#8a1a2a 0%,#6b0f1a 50%,#4a0a12 100%);border:1px solid rgba(226,200,143,.55)}
+.bl-wine::before{border:1px solid rgba(241,227,207,.35)}
+.bl-ic{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.bl-ic svg{width:32px;height:32px}
+.bl-cream .bl-ic{border:1px solid rgba(107,15,26,.45);color:#6b0f1a}
+.bl-wine .bl-ic{border:1px solid rgba(241,227,207,.5);color:#f1e3cf}
+.bl-txt{display:flex;flex-direction:column;position:relative;z-index:1;min-width:0}
+.bl-k{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.1;opacity:.8}
+.bl-t{font-family:var(--serif);font-weight:500;font-size:38px;line-height:1.02;margin-top:3px;white-space:nowrap}
+.bl-s{font-size:12.5px;letter-spacing:.03em;margin-top:6px;opacity:.75}
+@media (max-width:420px){.bl-t{font-size:33px}}
+@media (max-width:380px){.big-link{grid-template-columns:48px 1fr;gap:13px;padding:20px 16px}.bl-ic{width:48px;height:48px}.bl-ic svg{width:28px;height:28px}.bl-t{font-size:30px}}
 </style>
 </head>
 <body>
@@ -165,11 +182,26 @@ footer b{display:block;font-size:34px;color:var(--gold2);font-weight:500;margin-
     <h1>Саша</h1>
     <div class="sub">день рождения в горах Бедугула</div>
     <div class="when" id="heroWhen"></div>
-    <a class="btn gold" href="#reply">Как подтвердить участие</a>
+    <a class="btn gold" href="#party">Меню и карточки для игры</a>
   </div>
 </header>
 
 <main class="wrap">
+
+<section class="rv" id="party">
+  <div class="party">
+    <a class="big-link bl-cream" href="/menu">
+      <span class="bl-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5c-6.5 0-11 4.8-11 10.5h22C27 9.8 22.5 5 16 5z"/><circle cx="16" cy="4" r="1"/><path d="M3 18.5h26M6 22h20M9 25.5h14"/></svg></span>
+      <span class="bl-txt"><span class="bl-k">Sasha Shemet’s Birthday</span><span class="bl-t">Меню вечера</span><span class="bl-s">Что будет на столе</span></span>
+    </a>
+    <a class="big-link bl-wine" href="/cards">
+      <span class="bl-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="13" height="19" rx="1.6" transform="rotate(-10 11.5 16.5)"/><rect x="14" y="6" width="13" height="19" rx="1.6" transform="rotate(8 20.5 15.5)"/><path d="M20.5 12.2c-1.2-1.6-3.6-.6-2.6 1.2l1.9 2.4 2.2-2.1c1.2-1.6-1-3-1.5-1.5z"/></svg></span>
+      <span class="bl-txt"><span class="bl-k">Игра за столом</span><span class="bl-t">Карточки для игры</span><span class="bl-s">Вопросы, загадки и задания</span></span>
+    </a>
+  </div>
+</section>
+
+<hr class="rule">
 
 <section class="rv">
   <div class="eyebrow">Детали</div>
@@ -258,16 +290,6 @@ footer b{display:block;font-size:34px;color:var(--gold2);font-weight:500;margin-
   </ul>
 </section>
 
-<hr class="rule">
-
-<section id="reply" class="rv">
-  <div class="reply">
-    <div class="eyebrow">Подтверждение</div>
-    <h2>Будете ли вы?</h2>
-    <p>Подтверди, пожалуйста, участие — просто ответь Андрею в личные сообщения: будешь ли, придёшь ли с +1, нужен ли трансфер и останешься ли с ночёвкой на баню 20-го.</p>
-  </div>
-</section>
-
 <section class="rv">
   <div class="eyebrow">Подарок</div>
   <h2>Подарок можно отправить</h2>
@@ -293,8 +315,6 @@ footer b{display:block;font-size:34px;color:var(--gold2);font-weight:500;margin-
 
 </main>
 
-<div class="rv" style="text-align:center;padding:0 0 8px"><a href="/menu" style="font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(226,200,143,.45);padding-bottom:2px">Меню вечера →</a></div>
-<div class="rv" style="text-align:center;padding:14px 0 8px"><a href="/cards" style="font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(226,200,143,.45);padding-bottom:2px">Карточки для игры →</a></div>
 
 <footer class="rv">
   <b>До встречи в горах</b>
