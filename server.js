@@ -73,7 +73,7 @@ if (DATABASE_URL) {
 }
 
 // ---------- helpers ----------
-const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8" };
+const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".pdf": "application/pdf", ".woff2": "font/woff2" };
 const ATTEND = ["yes", "no", "maybe"];
 const TRANSFER = ["both", "there", "back", "none"];
 
@@ -138,6 +138,7 @@ function serveStatic(req, res, url) {
   let p = decodeURIComponent(url.pathname);
   if (p === "/") p = "/index.html";
   if (p === "/admin") p = "/admin.html";
+  if (p === "/menu") p = "/menu.html";
   if (p === "/favicon.ico" && !fs.existsSync(path.join(PUBLIC, "favicon.ico"))) { res.writeHead(204, { "Cache-Control": "public, max-age=604800" }); return res.end(); }
   const full = path.normalize(path.join(PUBLIC, p));
   if (!full.startsWith(PUBLIC) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) return send(res, 404, "Not found");
