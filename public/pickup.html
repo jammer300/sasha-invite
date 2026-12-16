@@ -44,6 +44,20 @@ ol.route li:first-child{border-top:0}
 .stopchk{margin-top:10px;background:transparent;border:0;overflow:visible}
 .stopchk label.check{margin-top:0}
 .pt{flex:1;min-width:0}
+/* timeline */
+.tl .stop{display:flex;gap:12px;padding:10px 0;border-top:1px dashed var(--line)}
+.tl .stop:first-of-type{border-top:0}
+.tl .tm{flex:none;min-width:74px;font-weight:700;font-size:22px;color:var(--burg);line-height:1.2;white-space:nowrap}
+.tl .st{flex:1;min-width:0}
+.tl .sn{font-weight:600;font-size:21px;line-height:1.15}
+.tl ul{margin:4px 0 0;padding-left:18px;font-size:18px}
+.tl li{margin:2px 0}
+.tl .tn{margin-top:10px;font-style:italic;font-size:17px;opacity:.8}
+.rtime{display:inline-block;font-weight:700;color:var(--cream);background:var(--burg);border-radius:6px;padding:0 8px;margin-right:8px;font-size:19px;vertical-align:1px}
+ul.sched{list-style:none;margin:8px 0 0;padding:0;font-size:18px}
+ul.sched li{padding:2px 0 2px 20px;position:relative}
+ul.sched li::before{content:"🕒";position:absolute;left:0;top:2px;font-size:13px}
+.point-h .tm{display:inline-block;font-style:normal;font-weight:700;color:var(--cream);background:var(--burg);border-radius:6px;padding:0 9px;margin-right:8px;font-size:22px;vertical-align:2px}
 .placeholder{text-align:center;font-style:italic;font-size:22px;padding:26px 10px;color:var(--burg);opacity:.85}
 .item{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:14px;transition:background .2s,border-color .2s}
 .item.done{border-color:rgba(47,107,58,.55);background:#f3f4e6}
@@ -91,13 +105,15 @@ dialog.zoom .x{position:fixed;top:10px;right:14px;font-size:34px;color:#fff;back
     <div class="orn"><span class="ln"></span><span>✦</span><span class="ln r"></span></div>
   </header>
 
+  <section class="card tl" id="timeline"></section>
+
   <section class="card">
     <h2>Маршрут <small>Route — in this order</small></h2>
     <ol class="route" id="route"></ol>
   </section>
 
   <section class="card terms">
-    <h2>Условия аренды — Точка 1 <small>Rental terms (HOME BRASS)</small></h2>
+    <h2>Условия аренды — HOME BRASS <small>Rental terms (HOME BRASS, copper tableware)</small></h2>
     <ul>
       <li>Аренда — 10% от цены предмета в день. <div class="en">The rental fee is 10% of the price per day.</div></li>
       <li>При заборе оплачивается полная розничная цена предмета. <div class="en">At pickup, the full retail price of the item is paid.</div></li>
@@ -141,21 +157,35 @@ dialog.zoom .x{position:fixed;top:10px;right:14px;font-size:34px;color:#fff;back
   var ROUTE = (DATA.route && DATA.route.length ? DATA.route : DATA.points.map(function (p) { return { point: p.id }; })).map(function (r) {
     if (!r.point) return r;
     var p = pointById(r.point) || {};
-    return { id: p.id, title: p.title, address: p.address, map: p.map, point: r.point };
+    return { id: p.id, title: p.title, address: p.address, map: p.map, point: r.point, time: r.time, schedule: r.schedule };
   });
   document.getElementById("route").innerHTML = ROUTE.map(function (p, i) {
     var chk = p.check ? '<div class="item stopchk" data-id="' + esc(p.check.id) + '"><label class="check"><input type="checkbox" class="cb"><span class="lbl">' + esc(p.check.ru) + (p.check.en ? '<small>' + esc(p.check.en) + '</small>' : '') + '</span></label></div>' : '';
-    return '<li><div class="num">' + (i + 1) + '</div><div class="pt"><div class="t">' + esc(p.title) + '</div>' +
+    var sched = (p.schedule && p.schedule.length) ? '<ul class="sched">' + p.schedule.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' : '';
+    return '<li><div class="num">' + (i + 1) + '</div><div class="pt"><div class="t">' + (p.time ? '<span class="rtime">' + esc(p.time) + '</span>' : '') + esc(p.title) + '</div>' +
       (p.en ? '<div class="ien">' + esc(p.en) + '</div>' : '') + '<div class="a">' + esc(p.address) + '</div>' +
-      (p.map ? '<a class="mapbtn" href="' + esc(p.map) + '" target="_blank" rel="noopener">📍 Открыть на карте · Map</a>' : '') + chk + '</div></li>';
+      (p.map ? '<a class="mapbtn" href="' + esc(p.map) + '" target="_blank" rel="noopener">📍 Открыть на карте · Map</a>' : '') + sched + chk + '</div></li>';
   }).join("");
+
+  // timeline
+  (function () {
+    var T = DATA.timeline, el = document.getElementById("timeline");
+    if (!T) { el.style.display = "none"; return; }
+    el.innerHTML = '<h2>' + esc(T.title) + (T.en ? '<small>' + esc(T.en) + '</small>' : '') + '</h2>' +
+      (T.stops || []).map(function (s) {
+        return '<div class="stop"><div class="tm">' + esc(s.time) + '</div><div class="st"><div class="sn">' + esc(s.title) + '</div><ul>' +
+          (s.rows || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div></div>';
+      }).join("") + (T.note ? '<div class="tn">' + esc(T.note) + '</div>' : '');
+  })();
 
   // items
   var pointsEl = document.getElementById("points");
   var SECTION_POINTS = ROUTE.filter(function (r) { return r.point; }).map(function (r) { return pointById(r.point); }).filter(Boolean);
   DATA.points.forEach(function (p) { if (SECTION_POINTS.indexOf(p) < 0) SECTION_POINTS.push(p); });
+  function timeForPoint(id) { for (var i = 0; i < ROUTE.length; i++) if (ROUTE[i].point === id) return ROUTE[i].time; return ""; }
   pointsEl.innerHTML = SECTION_POINTS.map(function (p, pi) {
-    var head = '<div class="point-h"><div class="t">' + esc(p.title) + '</div><div class="a">' + esc(p.address) + '</div></div>';
+    var tm = timeForPoint(p.id);
+    var head = '<div class="point-h"><div class="t">' + (tm ? '<span class="tm">' + esc(tm) + '</span>' : '') + esc(p.title) + '</div><div class="a">' + esc(p.address) + '</div></div>';
     var items = p.items || [];
     if (!items.length) return head + '<section class="card placeholder">Список появится позже<br><span style="font-size:17px">The list will be added later</span></section>';
     return head + items.map(function (it, i) {

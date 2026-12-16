@@ -7,20 +7,53 @@ window.PICKUP_DATA = {
   //   point: "p1" — остановка-точка со списком предметов (берётся из points ниже)
   //   остановка без point — просто остановка маршрута; check — необязательная галочка { id, ru, en }
   route: [
-    { id: "lera", title: "Забрать Леру — организатор", en: "Pick up Lera — organizer",
+    { point: "p2", time: "09:00",
+      schedule: ["09:00 — прибытие, магазин открывается в 9:00", "Погрузка примерно 45 мин", "Выезд примерно в 09:45"] },
+    { point: "p1", time: "≈10:00",
+      schedule: ["Дорога от Bali Rent All — примерно 15–20 мин", "Прибытие примерно в 10:00–10:05", "Погрузка примерно 45 мин", "Выезд не позже 12:00 — запас, чтобы не опоздать к Лере"] },
+    { id: "lera", title: "Забрать Леру — организатор", en: "Pick up Lera — organizer", time: "13:00",
       address: "Matahari villa, Jl. Tanah Lot, Pandak Gede, Kediri, Tabanan, Bali 82121",
       map: "https://maps.app.goo.gl/sLAM8nA8kjeHj33k8",
+      schedule: ["Дорога от HOME BRASS — примерно 45–60 мин в дневном трафике", "Прибытие примерно в 12:45–13:00", "13:00 — забрать Леру, выезд примерно в 13:10"],
       check: { id: "stop-lera", ru: "Лера в машине", en: "Lera is in the car" } },
-    { point: "p1" },
-    { point: "p2" }
+    { id: "villa", title: "Привезти всё на виллу — Golden Goose Villas, Bedugul", en: "Bring everything to the villa (party venue)", time: "≈14:30",
+      address: "Golden Goose Villas, Bedugul, Bali",
+      map: "https://maps.app.goo.gl/xaA622LGYhZ1H6Ho9",
+      schedule: ["Дорога от Matahari villa — примерно 1 ч 15 мин – 1 ч 30 мин", "Прибытие на виллу примерно в 14:25–14:40"],
+      check: { id: "stop-villa", ru: "Всё выгружено", en: "Everything unloaded" } }
   ],
 
+  // ТАЙМИНГ 19 ДЕКАБРЯ — блок вверху страницы. Время в пути указано примерно.
+  timeline: {
+    title: "Тайминг 19 декабря",
+    en: "Schedule for December 19 — drive times are approximate",
+    stops: [
+      { time: "09:00", title: "Bali Rent All (магазин посуды)", rows: [
+        "Прибытие в 09:00 — магазин открывается в 9:00",
+        "Погрузка — примерно 45 мин",
+        "Выезд — примерно в 09:45"] },
+      { time: "≈10:00", title: "HOME BRASS (медная посуда)", rows: [
+        "Дорога от Bali Rent All — примерно 15–20 мин",
+        "Прибытие — примерно в 10:00–10:05",
+        "Погрузка — примерно 45 мин",
+        "Выезд — не позже 12:00 (запас на пробки, чтобы успеть к Лере к 13:00)"] },
+      { time: "13:00", title: "Забрать Леру — Matahari villa, Kediri", rows: [
+        "Дорога от HOME BRASS — примерно 45–60 мин в дневном трафике",
+        "Прибытие — примерно в 12:45–13:00",
+        "13:00 — Лера в машине, выезд — примерно в 13:10"] },
+      { time: "≈14:30", title: "Golden Goose Villas, Bedugul — привезти всё на виллу", rows: [
+        "Дорога от Matahari villa — примерно 1 ч 15 мин – 1 ч 30 мин",
+        "Прибытие на виллу — примерно в 14:25–14:40"] }
+    ],
+    note: "Всё время указано примерно. Если погрузка затягивается, главное — выехать из HOME BRASS не позже 12:00."
+  },
+
   // ТОЧКИ СО СПИСКАМИ ПРЕДМЕТОВ.
-  // Чтобы добавить предметы для Точки 2 — допишите объекты в массив items у точки с id "p2".
+  // Чтобы добавить предметы для Точки 2 — допишите объекты в массив items у точки с id "p2" (Bali Rent All).
   points: [
     {
       id: "p1",
-      title: "Точка 1 — HOME BRASS",
+      title: "Точка 2 — HOME BRASS (медная посуда)",
       address: "Jl. Gn. Tangkuban Perahu No.72, Kerobokan, Kuta Utara, Badung, Bali 80118",
       map: "https://maps.app.goo.gl/FbxNVZBS7LRR5fNL9",
       items: [
@@ -70,9 +103,9 @@ window.PICKUP_DATA = {
     },
     {
       id: "p2",
-      title: "Точка 2",
-      address: "Jl. Sunset Road No.22a, Seminyak, Kec. Kuta, Kabupaten Badung, Bali 80361, Indonesia",
-      map: "https://www.google.com/maps/search/?api=1&query=Jl.+Sunset+Road+No.22a%2C+Seminyak%2C+Kec.+Kuta%2C+Kabupaten+Badung%2C+Bali+80361%2C+Indonesia",
+      title: "Точка 1 — Bali Rent All (магазин посуды)",
+      address: "Jl. Sunset Road No.22B, Kerobokan, Kuta Utara, Badung, Bali 80361",
+      map: "https://maps.app.goo.gl/Lk8r8zjRAWXeawtXA",
       items: [
         // Добавьте сюда предметы Точки 2, например:
         // { id: "p2-01", ru: "Название", en: "English name", photo: "/pickup-img/xx.jpg" },
