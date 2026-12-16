@@ -51,6 +51,39 @@ if (DATABASE_URL) {
       await ready;
       await pool.query("DELETE FROM sasha_rsvp WHERE id=$1", [id]);
     },
+    pickupReady: pool.query(`
+    CREATE TABLE IF NOT EXISTS sasha_pickup (
+      item_id TEXT PRIMARY KEY,
+      done BOOLEAN NOT NULL DEFAULT false,
+      note TEXT NOT NULL DEFAULT '',
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    )`),
+    async pickupGet() {
+      await this.pickupReady;
+      const q = await pool.query("SELECT item_id,done,note,updated_at FROM sasha_pickup");
+      const items = {};
+      let upd = null;
+      for (const r of q.rows) {
+        items[r.item_id] = { done: r.done, note: r.note };
+        const t = new Date(r.updated_at).toISOString();
+        if (!upd || t > upd) upd = t;
+      }
+      return { items, updated_at: upd };
+    },
+    async pickupMerge(items) {
+      await this.pickupReady;
+      for (const [id, v] of Object.entries(items)) {
+        await pool.query(
+          `INSERT INTO sasha_pickup (item_id,done,note,updated_at) VALUES ($1,$2,$3,now())
+           ON CONFLICT (item_id) DO UPDATE SET done=$2, note=$3, updated_at=now()`,
+          [id, v.done, v.note]
+        );
+      }
+    },
+    async pickupReset() {
+      await this.pickupReady;
+      await pool.query("DELETE FROM sasha_pickup");
+    },
   };
 } else {
   const dir = path.join(__dirname, "data");
@@ -69,6 +102,16 @@ if (DATABASE_URL) {
     },
     async list() { return load(); },
     async remove(id) { save(load().filter((x) => String(x.id) !== String(id))); },
+    pfile: path.join(dir, "pickup.json"),
+    pload() { return fs.existsSync(this.pfile) ? JSON.parse(fs.readFileSync(this.pfile, "utf8")) : { items: {}, updated_at: null }; },
+    async pickupGet() { return this.pload(); },
+    async pickupMerge(items) {
+      const d = this.pload();
+      for (const [id, v] of Object.entries(items)) d.items[id] = { done: v.done, note: v.note };
+      d.updated_at = new Date().toISOString();
+      fs.writeFileSync(this.pfile, JSON.stringify(d, null, 2));
+    },
+    async pickupReset() { fs.writeFileSync(this.pfile, JSON.stringify({ items: {}, updated_at: new Date().toISOString() }, null, 2)); },
   };
 }
 
@@ -104,6 +147,14 @@ function limited(ip) {
   arr.push(now);
   hits.set(ip, arr);
   return arr.length > 20;
+}
+const pickupHits = new Map();
+function pickupLimited(ip) {
+  const now = Date.now();
+  const arr = (pickupHits.get(ip) || []).filter((t) => now - t < 600000);
+  arr.push(now);
+  pickupHits.set(ip, arr);
+  return arr.length > 400;
 }
 const clean = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, n);
 
@@ -142,6 +193,7 @@ function serveStatic(req, res, url) {
   if (p === "/menu-ru") p = "/menu-ru.html";
   if (p === "/menu-en") p = "/menu-en.html";
   if (p === "/cards") p = "/cards.html";
+  if (p === "/pickup") p = "/pickup.html";
   if (p === "/favicon.ico" && !fs.existsSync(path.join(PUBLIC, "favicon.ico"))) { res.writeHead(204, { "Cache-Control": "public, max-age=604800" }); return res.end(); }
   const full = path.normalize(path.join(PUBLIC, p));
   if (!full.startsWith(PUBLIC) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) return send(res, 404, "Not found");
@@ -154,7 +206,7 @@ function serveStatic(req, res, url) {
   else if (url.searchParams.has("v")) cache = "public, max-age=31536000, immutable"; // versioned assets
   else cache = "public, max-age=86400";
   const headers = { "Content-Type": MIME[ext] || "application/octet-stream", "Cache-Control": cache, ETag: etag };
-  if (p === "/admin.html") headers["X-Robots-Tag"] = "noindex, nofollow";
+  if (p === "/admin.html" || p === "/pickup.html") headers["X-Robots-Tag"] = "noindex, nofollow";
   if (req.headers["if-none-match"] === etag) { res.writeHead(304, headers); return res.end(); }
   let buf = fs.readFileSync(full);
   if (p === "/index.html") {
@@ -192,6 +244,32 @@ http.createServer(async (req, res) => {
       }
       await store.upsert({ name, attend, stay, transfer, guests, comment: clean(b.comment, 1000) });
       return send(res, 200, { ok: true });
+    }
+
+    // pickup checklist (/pickup): shared state, merged per item so two phones don't overwrite each other
+    if (url.pathname === "/api/pickup") {
+      if (req.method === "GET") return send(res, 200, await store.pickupGet());
+      if (req.method === "POST") {
+        const ip = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim();
+        if (pickupLimited(ip)) return send(res, 429, { error: "Слишком много запросов, попробуйте позже" });
+        let b;
+        try { b = JSON.parse(await readBody(req, 100000)); } catch { return send(res, 400, { error: "Некорректный запрос" }); }
+        if (b && b.reset === true) {
+          await store.pickupReset();
+        } else {
+          const src = b && typeof b.items === "object" && b.items ? b.items : {};
+          const items = {};
+          let n = 0;
+          for (const [id, v] of Object.entries(src)) {
+            if (!/^[\w-]{1,64}$/.test(id) || !v || typeof v !== "object") continue;
+            if (++n > 500) break;
+            items[id] = { done: v.done === true, note: clean(v.note, 300) };
+          }
+          await store.pickupMerge(items);
+        }
+        return send(res, 200, { ok: true, ...(await store.pickupGet()) });
+      }
+      return send(res, 405, "Method not allowed");
     }
 
     if (url.pathname === "/api/admin/responses") {
