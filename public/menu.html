@@ -36,6 +36,24 @@ body{color:#f4ead9;font-family:"Cormorant SC",Georgia,serif;display:flex;flex-di
 .idea-card p{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:21px;line-height:1.38;margin:0 0 12px;color:#3f0a12;text-wrap:pretty;text-align:left;hyphens:auto}
 .idea-card p.last{font-style:italic;font-weight:600;font-size:23px;color:#6b0f1a;margin:16px 0 0;text-align:center}
 @media (max-width:380px){.idea-card{padding:28px 18px 24px}.idea-h{font-size:38px}.idea-card p{font-size:20px}}
+
+/* bar / drinks menu */
+.bar{width:calc(100% - 28px);max-width:640px;margin:22px auto 18px}
+.bar-card{position:relative;background:radial-gradient(120% 120% at 20% 0%,#f9f1e4 0%,#f3e8d6 55%,#eadcc6 100%);color:#4d0b14;border:1px solid rgba(226,200,143,.7);border-radius:8px;padding:32px 26px 30px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.35);hyphens:none;-webkit-hyphens:none}
+.bar-card::before{content:"";position:absolute;inset:7px;border-radius:4px;border:1px solid rgba(107,15,26,.3);pointer-events:none}
+.bar-k{font-family:"Cormorant SC",serif;font-weight:500;font-size:13px;letter-spacing:.38em;padding-left:.38em;text-transform:uppercase;color:#6b0f1a}
+.bar-h{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:42px;line-height:1.05;color:#6b0f1a;margin:8px 0 0}
+.bar-sec{margin-top:22px}
+.bar-sec h3{font-family:"Cormorant SC",serif;font-weight:500;font-size:17px;letter-spacing:.3em;padding-left:.3em;color:#6b0f1a;position:relative;margin:0 0 14px}
+.bar-sec h3::after{content:"";display:block;width:38px;height:1px;background:rgba(107,15,26,.55);margin:5px auto 0}
+.wine{margin:0 auto 18px;max-width:520px}
+.wine:last-child{margin-bottom:0}
+.wine-n{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:24px;line-height:1.2;color:#4d0b14;text-wrap:balance}
+.wine-m{font-family:"Cormorant SC",serif;font-weight:500;font-size:13px;letter-spacing:.16em;line-height:1.5;color:#6b0f1a;opacity:.9;margin-top:4px;text-wrap:balance}
+.wine-d{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-style:italic;font-size:20px;line-height:1.38;color:#3f0a12;margin:6px 0 0;text-wrap:pretty}
+.bar-list{list-style:none}
+.bar-list li{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:23px;line-height:1.25;color:#4d0b14;padding:3px 6px}
+@media (max-width:380px){.bar-card{padding:28px 18px 26px}.bar-h{font-size:38px}.wine-n{font-size:22px}}
 </style>
 </head>
 <body>
@@ -60,6 +78,34 @@ body{color:#f4ead9;font-family:"Cormorant SC",Georgia,serif;display:flex;flex-di
   </div>
   </div>
   <iframe class="frame" src="/menu-ru" title="Меню вечера — русская версия" scrolling="no"></iframe>
+  <div class="bar" lang="ru" id="bar-ru">
+  <div class="bar-card">
+    <div class="bar-k">Барная карта</div>
+    <h2 class="bar-h">Напитки вечера</h2>
+    <div class="idea-orn" aria-hidden="true"><i></i><svg width="46" height="14" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 7c6 0 8-5 12-5s3 6-1 5 0-5 4-4"/><path d="M44 7c-6 0-8-5-12-5s-3 6 1 5 0-5-4-4"/><path d="M23 2.5 26 7l-3 4.5L20 7z" fill="currentColor" stroke="none"/></svg><i class="r"></i></div>
+    <div class="bar-sec">
+      <h3>Вина</h3>
+      <div class="wine">
+        <div class="wine-n">Fabien Jouves, Les Agudes 2024</div>
+        <div class="wine-m">Белое · Каор, Франция · Совиньон Блан, Коломбар</div>
+        <p class="wine-d">Свежее, сухое и фруктовое, с нотами цитрусов, зелёного яблока и живой кислотностью. Отлично сочетается с морепродуктами и лёгкими закусками.</p>
+      </div>
+      <div class="wine">
+        <div class="wine-n">Marcel Lapierre, Raisins Gaulois 2024</div>
+        <div class="wine-m">Красное · Божоле, Франция · Гаме</div>
+        <p class="wine-d">Сочное и лёгкое, с нотами красной вишни, малины и мягкими танинами. Лучше всего подавать слегка охлаждённым.</p>
+      </div>
+    </div>
+    <div class="bar-sec">
+      <h3>Классические коктейли</h3>
+      <ul class="bar-list">
+        <li>Беллини</li>
+        <li>Негрони</li>
+        <li>Апероль Шприц</li>
+      </ul>
+    </div>
+  </div>
+  </div>
   <div class="tools">
     <a href="/menu-ru.png" download="sasha-birthday-menu-ru.png">Скачать PNG</a>
     <a href="/menu-ru.pdf" download="sasha-birthday-menu-ru.pdf">Скачать PDF</a>
@@ -80,6 +126,34 @@ body{color:#f4ead9;font-family:"Cormorant SC",Georgia,serif;display:flex;flex-di
   </div>
   </div>
   <iframe class="frame" src="/menu-en" title="Dinner menu — English version" scrolling="no"></iframe>
+  <div class="bar" lang="en" id="bar-en">
+  <div class="bar-card">
+    <div class="bar-k">Bar menu</div>
+    <h2 class="bar-h">Drinks of the evening</h2>
+    <div class="idea-orn" aria-hidden="true"><i></i><svg width="46" height="14" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 7c6 0 8-5 12-5s3 6-1 5 0-5 4-4"/><path d="M44 7c-6 0-8-5-12-5s-3 6 1 5 0-5-4-4"/><path d="M23 2.5 26 7l-3 4.5L20 7z" fill="currentColor" stroke="none"/></svg><i class="r"></i></div>
+    <div class="bar-sec">
+      <h3>Wines</h3>
+      <div class="wine">
+        <div class="wine-n">Fabien Jouves, Les Agudes 2024</div>
+        <div class="wine-m">White · Cahors, France · Sauvignon Blanc, Colombard</div>
+        <p class="wine-d">Fresh, dry and fruit-forward, with citrus, green apple and lively acidity. A lovely match for seafood and light starters.</p>
+      </div>
+      <div class="wine">
+        <div class="wine-n">Marcel Lapierre, Raisins Gaulois 2024</div>
+        <div class="wine-m">Red · Beaujolais, France · Gamay</div>
+        <p class="wine-d">Juicy and light-bodied, with red cherry, raspberry and soft tannins. Best served slightly chilled.</p>
+      </div>
+    </div>
+    <div class="bar-sec">
+      <h3>Classic Cocktails</h3>
+      <ul class="bar-list">
+        <li>Bellini</li>
+        <li>Negroni</li>
+        <li>Aperol Spritz</li>
+      </ul>
+    </div>
+  </div>
+  </div>
   <div class="tools">
     <a href="/menu-en.png" download="sasha-birthday-menu-en.png">Download PNG</a>
     <a href="/menu-en.pdf" download="sasha-birthday-menu-en.pdf">Download PDF</a>
