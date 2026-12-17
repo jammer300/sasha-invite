@@ -34,6 +34,14 @@ ol.route li:first-child{border-top:0}
 .pt .a{font-size:18px;opacity:.9}
 .mapbtn{display:inline-block;margin-top:8px;padding:8px 16px;border:1px solid var(--burg);border-radius:999px;color:var(--burg);text-decoration:none;font-size:18px;background:#fff8ee}
 .mapbtn:active{background:var(--burg);color:var(--cream)}
+.contact{margin-top:8px;font-size:19px}
+.contact a{color:var(--burg)}
+.cphone a{font-weight:700;text-decoration:none;white-space:nowrap}
+.clocal{font-size:17px;opacity:.8}
+.chours{margin-bottom:2px}
+.cbtns{display:flex;flex-wrap:wrap;gap:8px}
+.cbtn{margin-top:6px;padding:6px 14px;font-size:17px}
+.cbtn.wa{border-color:#2f6b3a;color:#2f6b3a}
 .terms ul{margin:6px 0 8px;padding-left:22px}
 .terms li{margin:4px 0}
 .terms .en{font-style:italic;opacity:.75;font-size:17px}
@@ -157,15 +165,27 @@ dialog.zoom .x{position:fixed;top:10px;right:14px;font-size:34px;color:#fff;back
   var ROUTE = (DATA.route && DATA.route.length ? DATA.route : DATA.points.map(function (p) { return { point: p.id }; })).map(function (r) {
     if (!r.point) return r;
     var p = pointById(r.point) || {};
-    return { id: p.id, title: p.title, address: p.address, map: p.map, point: r.point, time: r.time, schedule: r.schedule };
+    return { id: p.id, title: p.title, address: p.address, map: p.map, point: r.point, time: r.time, schedule: r.schedule, contact: r.contact || p.contact };
   });
   document.getElementById("route").innerHTML = ROUTE.map(function (p, i) {
     var chk = p.check ? '<div class="item stopchk" data-id="' + esc(p.check.id) + '"><label class="check"><input type="checkbox" class="cb"><span class="lbl">' + esc(p.check.ru) + (p.check.en ? '<small>' + esc(p.check.en) + '</small>' : '') + '</span></label></div>' : '';
     var sched = (p.schedule && p.schedule.length) ? '<ul class="sched">' + p.schedule.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' : '';
     return '<li><div class="num">' + (i + 1) + '</div><div class="pt"><div class="t">' + (p.time ? '<span class="rtime">' + esc(p.time) + '</span>' : '') + esc(p.title) + '</div>' +
       (p.en ? '<div class="ien">' + esc(p.en) + '</div>' : '') + '<div class="a">' + esc(p.address) + '</div>' +
-      (p.map ? '<a class="mapbtn" href="' + esc(p.map) + '" target="_blank" rel="noopener">📍 Открыть на карте · Map</a>' : '') + sched + chk + '</div></li>';
+      (p.map ? '<a class="mapbtn" href="' + esc(p.map) + '" target="_blank" rel="noopener">📍 Открыть на карте · Map</a>' : '') + contactHtml(p.contact) + sched + chk + '</div></li>';
   }).join("");
+
+  function contactHtml(c) {
+    if (!c) return "";
+    var out = '<div class="contact">';
+    if (c.hours) out += '<div class="chours">🕘 ' + esc(c.hours) + '</div>';
+    if (c.phone) out += '<div class="cphone">📞 <a href="tel:' + esc(c.tel || c.phone.replace(/[^\d+]/g, "")) + '">' + esc(c.phone) + '</a>' + (c.local ? ' <span class="clocal">(местный: ' + esc(c.local) + ')</span>' : '') + '</div>';
+    out += '<div class="cbtns">';
+    if (c.phone) out += '<a class="mapbtn cbtn" href="tel:' + esc(c.tel || c.phone.replace(/[^\d+]/g, "")) + '">Позвонить · Call</a>';
+    if (c.wa) out += '<a class="mapbtn cbtn wa" href="' + esc(c.wa) + '" target="_blank" rel="noopener">WhatsApp</a>';
+    out += '</div></div>';
+    return out;
+  }
 
   // timeline
   (function () {
@@ -185,7 +205,7 @@ dialog.zoom .x{position:fixed;top:10px;right:14px;font-size:34px;color:#fff;back
   function timeForPoint(id) { for (var i = 0; i < ROUTE.length; i++) if (ROUTE[i].point === id) return ROUTE[i].time; return ""; }
   pointsEl.innerHTML = SECTION_POINTS.map(function (p, pi) {
     var tm = timeForPoint(p.id);
-    var head = '<div class="point-h"><div class="t">' + (tm ? '<span class="tm">' + esc(tm) + '</span>' : '') + esc(p.title) + '</div><div class="a">' + esc(p.address) + '</div></div>';
+    var head = '<div class="point-h"><div class="t">' + (tm ? '<span class="tm">' + esc(tm) + '</span>' : '') + esc(p.title) + '</div><div class="a">' + esc(p.address) + '</div>' + contactHtml(p.contact) + '</div>';
     var items = p.items || [];
     if (!items.length) return head + '<section class="card placeholder">' + (p.placeholder || 'Список появится позже<br><span style="font-size:17px">The list will be added later</span>') + '</section>';
     return head + items.map(function (it, i) {

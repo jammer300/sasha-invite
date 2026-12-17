@@ -193,7 +193,7 @@ function serveStatic(req, res, url) {
   if (p === "/menu-ru") p = "/menu-ru.html";
   if (p === "/menu-en") p = "/menu-en.html";
   if (p === "/cards") p = "/cards.html";
-  if (p === "/pickup") p = "/pickup.html";
+  if (p === "/pickup" || p === "/pickup/") p = "/pickup.html";
   if (p === "/favicon.ico" && !fs.existsSync(path.join(PUBLIC, "favicon.ico"))) { res.writeHead(204, { "Cache-Control": "public, max-age=604800" }); return res.end(); }
   const full = path.normalize(path.join(PUBLIC, p));
   if (!full.startsWith(PUBLIC) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) return send(res, 404, "Not found");
@@ -202,7 +202,7 @@ function serveStatic(req, res, url) {
   const etag = '"' + crypto.createHash("md5").update(full + st.size + st.mtimeMs).digest("hex").slice(0, 16) + '"';
   let cache;
   if (ext === ".html") cache = "no-cache";                                  // always revalidate the page
-  else if (p === "/config.js") cache = "no-cache";                          // editable texts: revalidate
+  else if (p === "/config.js" || p === "/pickup-items.js") cache = "no-cache";                          // editable texts: revalidate
   else if (url.searchParams.has("v")) cache = "public, max-age=31536000, immutable"; // versioned assets
   else cache = "public, max-age=86400";
   const headers = { "Content-Type": MIME[ext] || "application/octet-stream", "Cache-Control": cache, ETag: etag };

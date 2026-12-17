@@ -14,6 +14,7 @@ window.PICKUP_DATA = {
     { id: "lera", title: "Забрать Леру, организатор", en: "Pick up Lera, organizer", time: "13:00",
       address: "Matahari villa, Jl. Tanah Lot, Pandak Gede, Kediri, Tabanan, Bali 82121",
       map: "https://maps.app.goo.gl/sLAM8nA8kjeHj33k8",
+      contact: { phone: "+7 953 484 2433", tel: "+79534842433", wa: "https://wa.me/79534842433" },
       schedule: ["13:00: забрать Леру", "Дальше ехать на виллу в Бедугул"],
       check: { id: "stop-lera", ru: "Лера в машине", en: "Lera is in the car" } },
     { id: "villa", title: "Привезти всё на виллу: Golden Goose Villas, Bedugul", en: "Bring everything to the villa (party venue)", time: "≈14:30",
@@ -56,6 +57,7 @@ window.PICKUP_DATA = {
       title: "Точка 1: HOME BRASS (медная посуда)",
       address: "Jl. Gn. Tangkuban Perahu No.72, Kerobokan, Kuta Utara, Badung, Bali 80118",
       map: "https://maps.app.goo.gl/FbxNVZBS7LRR5fNL9",
+      contact: { hours: "Открыто ежедневно 09:00-18:00 · Open daily 09:00-18:00", phone: "+62 811-3851-214", tel: "+628113851214", local: "0811-3851-214", wa: "https://wa.me/628113851214" },
       items: [
         { id: "p1-01", ru: "Большое оловянное блюдо-поднос", en: "Large pewter charger plate", photo: "/pickup-img/01.jpg" },
         { id: "p1-02", ru: "Небольшая деталь-подсвечник на блюде", en: "Small candle-holder piece on the plate", photo: "/pickup-img/01.jpg",
