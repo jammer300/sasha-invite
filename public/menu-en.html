@@ -105,14 +105,15 @@ body{display:flex;flex-direction:column;align-items:center;font-family:"Cormoran
   .stage .scaler{transform:scale(0.9921);transform-origin:top left}
 }
 </style>
-<style id="doodle">
-.sec ul{display:flex;flex-direction:column;align-items:center}
-.sec li{display:grid;grid-template-columns:38px auto;align-items:center;column-gap:6px;padding:2px 0;text-align:center}
-.sec li span{display:block;text-align:center;max-width:250px}
-.sec li .dd{justify-self:center}
-.dd{height:36px;width:auto;max-width:34px;object-fit:contain;flex:none}
-.dd.mir{transform:scaleX(-1)}
-.orn img.dd{height:26px}
+<style id="abstract">
+.card{position:relative}
+.orn img.abs{height:48px;width:auto}
+.abm{position:absolute;z-index:2;pointer-events:none;opacity:.9}
+.abm img{display:block;width:100%;height:auto}
+.sec{margin-top:18px}
+.sec li{padding:3px 6px}
+.wish{margin-top:auto!important;padding-bottom:64px}
+.wishmark{display:block;width:74px;height:auto;margin:16px auto 0;opacity:.9}
 </style>
 </head>
 <body>
@@ -125,6 +126,12 @@ body{display:flex;flex-direction:column;align-items:center;font-family:"Cormoran
     <svg class="corner bl" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg>
     <svg class="corner br" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg>
 
+
+    <div class="abm" style="left:30px;top:470px;width:62px"><img src="/menu-assets/abstract/a02.png" alt=""></div>
+    <div class="abm" style="right:28px;top:560px;width:50px"><img src="/menu-assets/abstract/a03.png" alt=""></div>
+    <div class="abm" style="left:22px;top:800px;width:44px"><img src="/menu-assets/abstract/a04.png" alt=""></div>
+    <div class="abm" style="right:24px;top:905px;width:54px"><img src="/menu-assets/abstract/a05.png" alt=""></div>
+    <div class="abm" style="left:40px;bottom:120px;width:66px"><img src="/menu-assets/abstract/a06.png" alt=""></div>
     <div class="content">
       <div class="kicker">Dinner Menu · 19 December 2026</div>
       <div class="title">Sasha Shemet’s Birthday</div>
@@ -133,7 +140,7 @@ body{display:flex;flex-direction:column;align-items:center;font-family:"Cormoran
 
       <div class="orn">
         <span class="ln"></span>
-        <img class="dd" src="/menu-assets/doodles/d11.png" alt="">
+        <img class="ab abs" src="/menu-assets/abstract/a01.png" alt="">
         <span class="ln r"></span>
       </div>
 
@@ -142,22 +149,22 @@ body{display:flex;flex-direction:column;align-items:center;font-family:"Cormoran
           <div class="sec">
             <h2>Starters</h2>
             <ul>
-              <li><img class="dd" src="/menu-assets/doodles/d01.png" alt=""><span>Andalusian gazpacho with Kalamata olive</span></li>
-              <li><img class="dd" src="/menu-assets/doodles/d02.png" alt=""><span>Crostini with white bean hummus and anchovy salsa</span></li>
-              <li><img class="dd" src="/menu-assets/doodles/d03.png" alt=""><span>Cucumber boats with white fish rillettes</span></li>
-              <li><img class="dd" src="/menu-assets/doodles/d04.png" alt=""><span>Beetroot hummus</span></li>
-              <li><img class="dd" src="/menu-assets/doodles/d06.png" alt=""><span>Baba ganoush smoked the dhungar way</span></li>
-              <li><img class="dd" src="/menu-assets/doodles/d08.png" alt=""><span>Artichokes</span></li>
-              <li><img class="dd" src="/menu-assets/doodles/d10.png" alt=""><span>Nori butter candles</span></li>
-              <li><img class="dd" src="/menu-assets/doodles/d09.png" alt=""><span>Artisan sourdough bread</span></li>
+              <li>Andalusian gazpacho with Kalamata olive</li>
+              <li>Crostini with white bean hummus and anchovy salsa</li>
+              <li>Cucumber boats with white fish rillettes</li>
+              <li>Beetroot hummus</li>
+              <li>Baba ganoush smoked the dhungar way</li>
+              <li>Artichokes</li>
+              <li>Nori butter candles</li>
+              <li>Artisan sourdough bread</li>
             </ul>
           </div>
           <div class="sec">
             <h2>Fish &amp; Seafood</h2>
             <ul>
-              <li><img class="dd" src="/menu-assets/doodles/d05.png" alt=""><span>Beet-cured salmon gravlax</span></li>
-              <li><img class="dd mir" src="/menu-assets/doodles/d01.png" alt=""><span>Tuna tataki</span></li>
-              <li><img class="dd mir" src="/menu-assets/doodles/d02.png" alt=""><span>Grilled tiger prawns</span></li>
+              <li>Beet-cured salmon gravlax</li>
+              <li>Tuna tataki</li>
+              <li>Grilled tiger prawns</li>
             </ul>
           </div>
         </div>
@@ -165,24 +172,24 @@ body{display:flex;flex-direction:column;align-items:center;font-family:"Cormoran
           <div class="sec">
             <h2>Meat</h2>
             <ul>
-              <li><img class="dd mir" src="/menu-assets/doodles/d03.png" alt=""><span>Australian ribeye roast beef</span></li>
-              <li><img class="dd mir" src="/menu-assets/doodles/d04.png" alt=""><span>Sous-vide lamb with mint sauce</span></li>
-              <li><img class="dd mir" src="/menu-assets/doodles/d06.png" alt=""><span>Charcuterie: cured meats &amp; cheese selection</span></li>
+              <li>Australian ribeye roast beef</li>
+              <li>Sous-vide lamb with mint sauce</li>
+              <li>Charcuterie: cured meats &amp; cheese selection</li>
             </ul>
           </div>
           <div class="sec">
             <h2>Sides</h2>
             <ul>
-              <li><img class="dd mir" src="/menu-assets/doodles/d08.png" alt=""><span>Carrot purée with brown butter</span></li>
-              <li><img class="dd mir" src="/menu-assets/doodles/d10.png" alt=""><span>Broccoli purée</span></li>
-              <li><img class="dd mir" src="/menu-assets/doodles/d09.png" alt=""><span>Sous-vide asparagus with lemon butter &amp; parmesan</span></li>
-              <li><img class="dd mir" src="/menu-assets/doodles/d05.png" alt=""><span>Quinoa &amp; kale salad</span></li>
+              <li>Carrot purée with brown butter</li>
+              <li>Broccoli purée</li>
+              <li>Sous-vide asparagus with lemon butter &amp; parmesan</li>
+              <li>Quinoa &amp; kale salad</li>
             </ul>
           </div>
           <div class="sec">
             <h2>Outside</h2>
             <ul>
-              <li><img class="dd" src="/menu-assets/doodles/d12.png" alt=""><span>Street hot dog stand</span></li>
+              <li>Street hot dog stand</li>
             </ul>
           </div>
         </div>
@@ -190,6 +197,7 @@ body{display:flex;flex-direction:column;align-items:center;font-family:"Cormoran
 
       <div class="wish en">Eat slowly, drink beautifully, love loudly:<br>tonight anything goes.
         <small>With love, Sasha</small>
+        <img class="wishmark" src="/menu-assets/abstract/a02.png" alt="">
       </div>
     </div>
   </div>

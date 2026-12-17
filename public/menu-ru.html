@@ -105,14 +105,15 @@ body{display:flex;flex-direction:column;align-items:center;font-family:"Cormoran
   .stage .scaler{transform:scale(0.9921);transform-origin:top left}
 }
 </style>
-<style id="doodle">
-.sec ul{display:flex;flex-direction:column;align-items:center}
-.sec li{display:grid;grid-template-columns:38px auto;align-items:center;column-gap:6px;padding:2px 0;text-align:center}
-.sec li span{display:block;text-align:center;max-width:250px}
-.sec li .dd{justify-self:center}
-.dd{height:36px;width:auto;max-width:34px;object-fit:contain;flex:none}
-.dd.mir{transform:scaleX(-1)}
-.orn img.dd{height:26px}
+<style id="abstract">
+.card{position:relative}
+.orn img.abs{height:48px;width:auto}
+.abm{position:absolute;z-index:2;pointer-events:none;opacity:.9}
+.abm img{display:block;width:100%;height:auto}
+.sec{margin-top:18px}
+.sec li{padding:3px 6px}
+.wish{margin-top:auto!important;padding-bottom:64px}
+.wishmark{display:block;width:74px;height:auto;margin:16px auto 0;opacity:.9}
 </style>
 </head>
 <body>
@@ -125,6 +126,12 @@ body{display:flex;flex-direction:column;align-items:center;font-family:"Cormoran
     <svg class="corner bl" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg>
     <svg class="corner br" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 22C2 10 10 2 22 2"/><path d="M6 22c0-9 7-16 16-16"/><path d="M22 2c4 0 6 2 5 5-1 2-4 2-4 0 0-1 1-2 2-1"/><path d="M2 22c0 4 2 6 5 5 2-1 2-4 0-4-1 0-2 1-1 2"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg>
 
+
+    <div class="abm" style="left:30px;top:470px;width:62px"><img src="/menu-assets/abstract/a02.png" alt=""></div>
+    <div class="abm" style="right:28px;top:560px;width:50px"><img src="/menu-assets/abstract/a03.png" alt=""></div>
+    <div class="abm" style="left:22px;top:800px;width:44px"><img src="/menu-assets/abstract/a04.png" alt=""></div>
+    <div class="abm" style="right:24px;top:905px;width:54px"><img src="/menu-assets/abstract/a05.png" alt=""></div>
+    <div class="abm" style="left:40px;bottom:120px;width:66px"><img src="/menu-assets/abstract/a06.png" alt=""></div>
     <div class="content">
       <div class="kicker">Меню вечера · 19 декабря 2026</div>
       <div class="title">Sasha Shemet’s Birthday</div>
@@ -134,7 +141,7 @@ body{display:flex;flex-direction:column;align-items:center;font-family:"Cormoran
 
       <div class="orn">
         <span class="ln"></span>
-        <img class="dd" src="/menu-assets/doodles/d11.png" alt="">
+        <img class="ab abs" src="/menu-assets/abstract/a01.png" alt="">
         <span class="ln r"></span>
       </div>
 
@@ -143,22 +150,22 @@ body{display:flex;flex-direction:column;align-items:center;font-family:"Cormoran
           <div class="sec">
             <h2>Закуски</h2>
             <ul>
-              <li><img class="dd" src="/menu-assets/doodles/d01.png" alt=""><span>Гаспачо по-андалузски с оливкой каламата</span></li>
-              <li><img class="dd" src="/menu-assets/doodles/d02.png" alt=""><span>Кростини с хумусом из белой фасоли и анчоусной сальсой</span></li>
-              <li><img class="dd" src="/menu-assets/doodles/d03.png" alt=""><span>Огуречные лодочки с риетом из белой рыбы</span></li>
-              <li><img class="dd" src="/menu-assets/doodles/d04.png" alt=""><span>Свекольный хумус</span></li>
-              <li><img class="dd" src="/menu-assets/doodles/d06.png" alt=""><span>Бабагануш, копчённый по методу дхунгар</span></li>
-              <li><img class="dd" src="/menu-assets/doodles/d08.png" alt=""><span>Артишоки</span></li>
-              <li><img class="dd" src="/menu-assets/doodles/d10.png" alt=""><span>Свечи из сливочного масла с нори</span></li>
-              <li><img class="dd" src="/menu-assets/doodles/d09.png" alt=""><span>Ремесленный хлеб на закваске</span></li>
+              <li>Гаспачо по-андалузски с оливкой каламата</li>
+              <li>Кростини с хумусом из белой фасоли и анчоусной сальсой</li>
+              <li>Огуречные лодочки с риетом из белой рыбы</li>
+              <li>Свекольный хумус</li>
+              <li>Бабагануш, копчённый по методу дхунгар</li>
+              <li>Артишоки</li>
+              <li>Свечи из сливочного масла с нори</li>
+              <li>Ремесленный хлеб на закваске</li>
             </ul>
           </div>
           <div class="sec">
             <h2>Рыба и морепродукты</h2>
             <ul>
-              <li><img class="dd" src="/menu-assets/doodles/d05.png" alt=""><span>Гравлакс из сёмги в свёкле</span></li>
-              <li><img class="dd mir" src="/menu-assets/doodles/d01.png" alt=""><span>Тунец татаки</span></li>
-              <li><img class="dd mir" src="/menu-assets/doodles/d02.png" alt=""><span>Тигровые креветки на гриле</span></li>
+              <li>Гравлакс из сёмги в свёкле</li>
+              <li>Тунец татаки</li>
+              <li>Тигровые креветки на гриле</li>
             </ul>
           </div>
         </div>
@@ -166,24 +173,24 @@ body{display:flex;flex-direction:column;align-items:center;font-family:"Cormoran
           <div class="sec">
             <h2>Мясо</h2>
             <ul>
-              <li><img class="dd mir" src="/menu-assets/doodles/d03.png" alt=""><span>Ростбиф из австралийского рибая</span></li>
-              <li><img class="dd mir" src="/menu-assets/doodles/d04.png" alt=""><span>Баранина су-вид с мятным соусом</span></li>
-              <li><img class="dd mir" src="/menu-assets/doodles/d06.png" alt=""><span>Шаркутери: ассорти мясных деликатесов и сыров</span></li>
+              <li>Ростбиф из австралийского рибая</li>
+              <li>Баранина су-вид с мятным соусом</li>
+              <li>Шаркутери: ассорти мясных деликатесов и сыров</li>
             </ul>
           </div>
           <div class="sec">
             <h2>Гарниры</h2>
             <ul>
-              <li><img class="dd mir" src="/menu-assets/doodles/d08.png" alt=""><span>Морковное пюре с жжёным маслом</span></li>
-              <li><img class="dd mir" src="/menu-assets/doodles/d10.png" alt=""><span>Пюре из брокколи</span></li>
-              <li><img class="dd mir" src="/menu-assets/doodles/d09.png" alt=""><span>Спаржа су-вид с лимонным маслом и пармезаном</span></li>
-              <li><img class="dd mir" src="/menu-assets/doodles/d05.png" alt=""><span>Салат с киноа и кейлом</span></li>
+              <li>Морковное пюре с жжёным маслом</li>
+              <li>Пюре из брокколи</li>
+              <li>Спаржа су-вид с лимонным маслом и пармезаном</li>
+              <li>Салат с киноа и кейлом</li>
             </ul>
           </div>
           <div class="sec">
             <h2>На улице</h2>
             <ul>
-              <li><img class="dd" src="/menu-assets/doodles/d12.png" alt=""><span>Уличный ларёк с хот-догами</span></li>
+              <li>Уличный ларёк с хот-догами</li>
             </ul>
           </div>
         </div>
@@ -191,6 +198,7 @@ body{display:flex;flex-direction:column;align-items:center;font-family:"Cormoran
 
       <div class="wish">Ешьте медленно, пейте красиво, любите громко:<br>сегодня можно всё.
         <small>С любовью, Саша</small>
+        <img class="wishmark" src="/menu-assets/abstract/a02.png" alt="">
       </div>
     </div>
   </div>
