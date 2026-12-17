@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Забор посуды и декора — 19 декабря</title>
+<title>Забор посуды и декора, 19 декабря</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:"Cormorant SC";src:url("/menu-assets/CormorantSC-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -100,7 +100,7 @@ dialog.zoom .x{position:fixed;top:10px;right:14px;font-size:34px;color:#fff;back
 <div class="wrap">
   <header class="top">
     <div class="kicker">Sasha Shemet’s Birthday</div>
-    <h1>Забор посуды и декора — 19 декабря</h1>
+    <h1>Забор посуды и декора, 19 декабря</h1>
     <div class="sub">Checklist for picking up the rented tableware &amp; decor</div>
     <div class="orn"><span class="ln"></span><span>✦</span><span class="ln r"></span></div>
   </header>
@@ -108,14 +108,14 @@ dialog.zoom .x{position:fixed;top:10px;right:14px;font-size:34px;color:#fff;back
   <section class="card tl" id="timeline"></section>
 
   <section class="card">
-    <h2>Маршрут <small>Route — in this order</small></h2>
+    <h2>Маршрут <small>Route, in this order</small></h2>
     <ol class="route" id="route"></ol>
   </section>
 
   <section class="card terms">
-    <h2>Условия аренды — HOME BRASS <small>Rental terms (HOME BRASS, copper tableware)</small></h2>
+    <h2>Условия аренды: HOME BRASS <small>Rental terms (HOME BRASS, copper tableware)</small></h2>
     <ul>
-      <li>Аренда — 10% от цены предмета в день. <div class="en">The rental fee is 10% of the price per day.</div></li>
+      <li>Аренда: 10% от цены предмета в день. <div class="en">The rental fee is 10% of the price per day.</div></li>
       <li>При заборе оплачивается полная розничная цена предмета. <div class="en">At pickup, the full retail price of the item is paid.</div></li>
       <li>После возврата предметов в магазин деньги возвращают за вычетом платы за аренду. <div class="en">After the items are returned to the shop, the money is refunded minus the rental fee.</div></li>
     </ul>
@@ -187,7 +187,7 @@ dialog.zoom .x{position:fixed;top:10px;right:14px;font-size:34px;color:#fff;back
     var tm = timeForPoint(p.id);
     var head = '<div class="point-h"><div class="t">' + (tm ? '<span class="tm">' + esc(tm) + '</span>' : '') + esc(p.title) + '</div><div class="a">' + esc(p.address) + '</div></div>';
     var items = p.items || [];
-    if (!items.length) return head + '<section class="card placeholder">Список появится позже<br><span style="font-size:17px">The list will be added later</span></section>';
+    if (!items.length) return head + '<section class="card placeholder">' + (p.placeholder || 'Список появится позже<br><span style="font-size:17px">The list will be added later</span>') + '</section>';
     return head + items.map(function (it, i) {
       var photos = [].concat(it.photo || []);
       return '<article class="item" data-id="' + esc(it.id) + '">' +
@@ -240,7 +240,7 @@ dialog.zoom .x{position:fixed;top:10px;right:14px;font-size:34px;color:#fff;back
     return fetch("/api/pickup", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       applyServer(d, true);
       if (!Object.keys(dirty).length) setStatus(updatedAt ? "Сохранено на сервере · " + fmtTime(updatedAt) : "Отметок пока нет");
-    }).catch(function () { if (!silent) setStatus("Нет связи с сервером — показаны сохранённые в телефоне отметки", true); });
+    }).catch(function () { if (!silent) setStatus("Нет связи с сервером, показаны сохранённые в телефоне отметки", true); });
   }
 
   function scheduleSave() { clearTimeout(saveTimer); saveTimer = setTimeout(function () { save(false); }, 700); }
@@ -263,7 +263,7 @@ dialog.zoom .x{position:fixed;top:10px;right:14px;font-size:34px;color:#fff;back
         saveLocal();
         setStatus("Сохранено ✓ " + fmtTime(d.updated_at));
       })
-      .catch(function () { setStatus("Не удалось сохранить — отметки остались в телефоне, нажмите «Сохранить» ещё раз", true); })
+      .catch(function () { setStatus("Не удалось сохранить, отметки остались в телефоне, нажмите «Сохранить» ещё раз", true); })
       .then(function () { saving = false; if (pendingAgain) { pendingAgain = false; save(false); } });
   }
 
@@ -293,7 +293,7 @@ dialog.zoom .x{position:fixed;top:10px;right:14px;font-size:34px;color:#fff;back
     fetch("/api/pickup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reset: true }) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { dirty = {}; state = {}; applyServer(d, false); saveLocal(); setStatus("Сброшено ✓ " + fmtTime(d.updated_at)); })
-      .catch(function () { setStatus("Не удалось сбросить — попробуйте ещё раз", true); });
+      .catch(function () { setStatus("Не удалось сбросить, попробуйте ещё раз", true); });
   });
 
   // photo zoom
