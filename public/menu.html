@@ -65,15 +65,13 @@ body{color:#f4ead9;font-family:"Cormorant SC",Georgia,serif;display:flex;flex-di
 .bar-sec.cock h3::after{display:none}
 @media (max-width:380px){.wine-art svg{width:84px}.cock-art svg{width:156px}}
 
-/* floral perimeter */
-.bar-card::before{display:none}
-.bar-card{border:0!important;overflow:hidden;isolation:isolate}
-.bar-card::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
-  background:var(--floral,url("/menu-assets/floral-frame.png")) center/100% 100% no-repeat;opacity:.92}
-.bar-card>*{position:relative;z-index:1}
-.bar-card{padding:64px 62px 62px}
-@media (max-width:480px){.bar-card{padding:54px 46px 52px}}
-@media (max-width:380px){.bar-card{padding:48px 40px 46px}}
+</style>
+<style id="doodle">
+.wine .ddw{display:block;height:62px;width:auto;margin:0 auto 6px}
+.bar-list li{display:flex;align-items:center;justify-content:center;gap:10px}
+.bar-list li .dd{height:26px;width:auto}
+.dd.mir{transform:scaleX(-1)}
+.idea-orn img.dd{height:26px;width:auto}
 </style>
 </head>
 <body>
@@ -90,7 +88,7 @@ body{color:#f4ead9;font-family:"Cormorant SC",Georgia,serif;display:flex;flex-di
   <div class="idea-card">
     <div class="idea-k">Идея вечера</div>
     <h2 class="idea-h">Вечер разговоров</h2>
-    <div class="idea-orn" aria-hidden="true"><i></i><svg width="46" height="14" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 7c6 0 8-5 12-5s3 6-1 5 0-5 4-4"/><path d="M44 7c-6 0-8-5-12-5s-3 6 1 5 0-5-4-4"/><path d="M23 2.5 26 7l-3 4.5L20 7z" fill="currentColor" stroke="none"/></svg><i class="r"></i></div>
+    <div class="idea-orn" aria-hidden="true"><i></i><img class="dd" src="/menu-assets/doodles/d11.png" alt=""><i class="r"></i></div>
     <p>У этого вечера нет программы — и это специально. Никаких ведущих, конкурсов и расписания.</p>
     <p>Нам хочется собрать вечер настоящих разговоров: неспешных, честных, глубоких. Главная ценность сегодня — люди за столом и то, что рождается между ними.</p>
     <p>Чем больше будет диалогов, тем удачнее получится вечер. Знакомьтесь, задавайте вопросы, спорьте, слушайте. А если разговор вдруг затихнет — на столе вас ждут карточки с вопросами.</p>
@@ -102,15 +100,17 @@ body{color:#f4ead9;font-family:"Cormorant SC",Georgia,serif;display:flex;flex-di
   <div class="bar-card">
     <div class="bar-k">Барная карта</div>
     <h2 class="bar-h">Напитки вечера</h2>
-    <div class="idea-orn" aria-hidden="true"><i></i><svg width="46" height="14" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 7c6 0 8-5 12-5s3 6-1 5 0-5 4-4"/><path d="M44 7c-6 0-8-5-12-5s-3 6 1 5 0-5-4-4"/><path d="M23 2.5 26 7l-3 4.5L20 7z" fill="currentColor" stroke="none"/></svg><i class="r"></i></div>
+    <div class="idea-orn" aria-hidden="true"><i></i><img class="dd" src="/menu-assets/doodles/d11.png" alt=""><i class="r"></i></div>
     <div class="bar-sec">
       <h3>Вина</h3>
       <div class="wine">
+        <img class="dd ddw" src="/menu-assets/doodles/d02.png" alt="">
         <div class="wine-n">Fabien Jouves, Les Agudes 2024</div>
         <div class="wine-m">Белое · Каор, Франция · Совиньон Блан, Коломбар</div>
         <p class="wine-d">Свежее, сухое и фруктовое, с нотами цитрусов, зелёного яблока и живой кислотностью. Отлично сочетается с морепродуктами и лёгкими закусками.</p>
       </div>
       <div class="wine">
+        <img class="dd ddw" src="/menu-assets/doodles/d05.png" alt="">
         <div class="wine-n">Marcel Lapierre, Raisins Gaulois 2024</div>
         <div class="wine-m">Красное · Божоле, Франция · Гаме</div>
         <p class="wine-d">Сочное и лёгкое, с нотами красной вишни, малины и мягкими танинами. Лучше всего подавать слегка охлаждённым.</p>
@@ -119,9 +119,9 @@ body{color:#f4ead9;font-family:"Cormorant SC",Georgia,serif;display:flex;flex-di
     <div class="bar-sec cock">
       <h3>Классические коктейли</h3>
       <ul class="bar-list">
-        <li>Беллини</li>
-        <li>Негрони</li>
-        <li>Апероль Шприц</li>
+        <li><img class="dd" src="/menu-assets/doodles/d06.png" alt=""><span>Беллини</span></li>
+        <li><img class="dd" src="/menu-assets/doodles/d10.png" alt=""><span>Негрони</span></li>
+        <li><img class="dd mir" src="/menu-assets/doodles/d08.png" alt=""><span>Апероль Шприц</span></li>
       </ul>
     </div>
   </div>
@@ -138,7 +138,7 @@ body{color:#f4ead9;font-family:"Cormorant SC",Georgia,serif;display:flex;flex-di
   <div class="idea-card">
     <div class="idea-k">The idea</div>
     <h2 class="idea-h">An evening of conversations</h2>
-    <div class="idea-orn" aria-hidden="true"><i></i><svg width="46" height="14" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 7c6 0 8-5 12-5s3 6-1 5 0-5 4-4"/><path d="M44 7c-6 0-8-5-12-5s-3 6 1 5 0-5-4-4"/><path d="M23 2.5 26 7l-3 4.5L20 7z" fill="currentColor" stroke="none"/></svg><i class="r"></i></div>
+    <div class="idea-orn" aria-hidden="true"><i></i><img class="dd" src="/menu-assets/doodles/d11.png" alt=""><i class="r"></i></div>
     <p>There is no program tonight — and that’s on purpose. No host, no contests, no schedule.</p>
     <p>We want to gather an evening of real conversations: unhurried, honest and deep. The true value tonight is the people at the table and what happens between them.</p>
     <p>The more conversations, the better the evening. Meet each other, ask questions, argue, listen. And if a conversation fades, the question cards on the table are there to help.</p>
@@ -150,15 +150,17 @@ body{color:#f4ead9;font-family:"Cormorant SC",Georgia,serif;display:flex;flex-di
   <div class="bar-card">
     <div class="bar-k">Bar menu</div>
     <h2 class="bar-h">Drinks of the evening</h2>
-    <div class="idea-orn" aria-hidden="true"><i></i><svg width="46" height="14" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"><path d="M2 7c6 0 8-5 12-5s3 6-1 5 0-5 4-4"/><path d="M44 7c-6 0-8-5-12-5s-3 6 1 5 0-5-4-4"/><path d="M23 2.5 26 7l-3 4.5L20 7z" fill="currentColor" stroke="none"/></svg><i class="r"></i></div>
+    <div class="idea-orn" aria-hidden="true"><i></i><img class="dd" src="/menu-assets/doodles/d11.png" alt=""><i class="r"></i></div>
     <div class="bar-sec">
       <h3>Wines</h3>
       <div class="wine">
+        <img class="dd ddw" src="/menu-assets/doodles/d02.png" alt="">
         <div class="wine-n">Fabien Jouves, Les Agudes 2024</div>
         <div class="wine-m">White · Cahors, France · Sauvignon Blanc, Colombard</div>
         <p class="wine-d">Fresh, dry and fruit-forward, with citrus, green apple and lively acidity. A lovely match for seafood and light starters.</p>
       </div>
       <div class="wine">
+        <img class="dd ddw" src="/menu-assets/doodles/d05.png" alt="">
         <div class="wine-n">Marcel Lapierre, Raisins Gaulois 2024</div>
         <div class="wine-m">Red · Beaujolais, France · Gamay</div>
         <p class="wine-d">Juicy and light-bodied, with red cherry, raspberry and soft tannins. Best served slightly chilled.</p>
@@ -167,9 +169,9 @@ body{color:#f4ead9;font-family:"Cormorant SC",Georgia,serif;display:flex;flex-di
     <div class="bar-sec cock">
       <h3>Classic Cocktails</h3>
       <ul class="bar-list">
-        <li>Bellini</li>
-        <li>Negroni</li>
-        <li>Aperol Spritz</li>
+        <li><img class="dd" src="/menu-assets/doodles/d06.png" alt=""><span>Bellini</span></li>
+        <li><img class="dd" src="/menu-assets/doodles/d10.png" alt=""><span>Negroni</span></li>
+        <li><img class="dd mir" src="/menu-assets/doodles/d08.png" alt=""><span>Aperol Spritz</span></li>
       </ul>
     </div>
   </div>
@@ -199,43 +201,6 @@ body{color:#f4ead9;font-family:"Cormorant SC",Georgia,serif;display:flex;flex-di
   window.addEventListener('resize', size);
   var h=(location.hash||'').replace('#','');
   pick(h==='en' ? 'en' : 'ru', false);
-})();
-</script>
-<script id="floral-tall">
-(function(){
-  var img=new Image();
-  img.onload=function(){
-    var W=img.naturalWidth,H=img.naturalHeight,C=150,TOP=430,BOTY=520,OV=24;
-    function draw(card){
-      var r=card.getBoundingClientRect(); if(!r.width||!r.height) return;
-      var dpr=Math.min(window.devicePixelRatio||1,2);
-      var cw=Math.round(r.width*dpr), ch=Math.round(r.height*dpr);
-      var TH=Math.round(W*r.height/r.width);
-      var cv=document.createElement('canvas'); cv.width=W; cv.height=TH;
-      var g=cv.getContext('2d');
-      g.drawImage(img,0,0,W,TOP,0,0,W,TOP);
-      var botH=H-BOTY, botStart=TH-botH;
-      g.drawImage(img,0,BOTY,W,botH,0,botStart,W,botH);
-      function side(x0,a,b,y0,y1){
-        var sh=b-a, L=y1-y0; if(L<=0) return;
-        var n=Math.max(1,Math.round(L/sh));
-        var col=document.createElement('canvas'); col.width=C; col.height=n*sh;
-        var cg=col.getContext('2d');
-        for(var i=0;i<n;i++) cg.drawImage(img,x0,a,C,sh,0,i*sh,C,sh);
-        g.imageSmoothingQuality='high';
-        g.drawImage(col,0,0,C,n*sh,x0,y0,C,L);
-      }
-      side(0,358,553,358-OV,(TH-(H-553))+OV);
-      side(W-C,395,593,395-OV,(TH-(H-593))+OV);
-      card.style.setProperty('--floral','url("'+cv.toDataURL('image/png')+'")');
-    }
-    var cards=[].slice.call(document.querySelectorAll('.bar-card'));
-    function all(){cards.forEach(draw);}
-    all();
-    window.addEventListener('resize',all);
-    document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){setTimeout(all,50);});});
-  };
-  img.src='/menu-assets/floral-frame.png';
 })();
 </script>
 </body>
