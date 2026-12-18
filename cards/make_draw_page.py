@@ -4,38 +4,20 @@ import html, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from build_cards import corners, ICONS, seal_svg  # noqa
-from cards_data import CARDS, CATS
-from web_deck_extra import EXTRA, EXTRA_CATS
+from deck_100 import DECK, THEMES, TYPES
 
 ROOT = os.path.dirname(HERE)
 e = html.escape
 
-# keep the original 36 questions, but replace em dashes in the web copy only
-FIX = {
- "Какой комплимент ты запомнил надолго — и почему именно его?": "Какой комплимент ты запомнил надолго, и почему именно его?",
- "Which compliment have you remembered for a long time — and why that one?": "Which compliment have you remembered for a long time, and why that one?",
- "Чему тебя научила Саша — даже если она об этом не знает?": "Чему тебя научила Саша, даже если она об этом не знает?",
- "What have you learned from Sasha — even if she doesn’t know it?": "What have you learned from Sasha, even if she doesn’t know it?",
- "Какой подарок — не вещь, а жест — ты бы сделал Саше?": "Какой подарок, не вещь, а жест, ты бы сделал Саше?",
- "What gift — not a thing, but a gesture — would you give Sasha?": "What gift, not a thing but a gesture, would you give Sasha?",
- "Расскажи историю, где одна деталь — выдумка. Пусть гости угадают, какая.": "Расскажи историю, где одна деталь выдумана. Пусть гости угадают, какая.",
- "Сделай комплимент соседу слева — так, будто пишешь открытку.": "Сделай комплимент соседу слева так, будто пишешь открытку.",
- "Pay your neighbour on the left a compliment — as if you were writing them a postcard.": "Pay your neighbour on the left a compliment, as if you were writing them a postcard.",
- "Скажи тост на английском — пусть даже совсем короткий.": "Скажи тост на английском, пусть даже совсем короткий.",
- "Give a toast in English — even a very short one will do.": "Give a toast in English, even a very short one will do.",
-}
-def fix(s):
-    if s is None: return None
-    return FIX.get(s, s)
-
-deck = [tuple(fix(x) for x in c) for c in CARDS] + list(EXTRA)
+deck = list(DECK)
 assert len(deck) == 100, len(deck)
 
-ALL_CATS = dict(CATS); ALL_CATS.update(EXTRA_CATS)
+ALL_CATS = dict(THEMES)
 ICONS = dict(ICONS)
-ICONS["modern"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.2"/><path d="M10.6 18.2h2.8"/></svg>'
+ICONS["culture"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5-5 2.2 2.2-5z"/></svg>'
+ICONS["tech"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l1.9 6.1 6.1 1.9-6.1 1.9L12 18.8l-1.9-6.1L4 10.8l6.1-1.9z"/><path d="M18.6 16.4l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z" fill="currentColor" stroke="none"/></svg>'
 ICONS["mystic"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/><path d="M17.5 3.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor" stroke="none"/></svg>'
-ICONS["future"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l1.9 6.1 6.1 1.9-6.1 1.9L12 18.8l-1.9-6.1L4 10.8l6.1-1.9z"/><path d="M18.6 16.4l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z" fill="currentColor" stroke="none"/></svg>'
+ICONS["spicy"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.4-7.5-9.6A4 4 0 0 1 12 8.5a4 4 0 0 1 7.5 2.4c0 5.2-7.5 9.6-7.5 9.6z"/><path d="M14.5 3.2c.2 1.4 1.3 1.8 1.1 3.2"/></svg>'
 
 # ink marks: the abstract burgundy marks used on the printed cards, cycled so neighbours differ
 MARKS = ["a13","a07","a22","a12","a41","a27","a14","a33","a10","a49","a29","a15","a42","a08","a19","a26","a54","a31","a17","a44","a09","a50","a21","a40","a55","a30","a25","a16","a53","a23","a34","a51","a18","a37","a28","a56","a32"]
@@ -47,18 +29,27 @@ def orn(mark):
     return f'<div class="orn"><span class="ln"></span><img class="am" src="/menu-assets/abstract/{mark}.png" alt="" decoding="async"><span class="ln r"></span></div>'
 
 def front(i, c, mark):
-    cat, ru, en, aru, aen = c
-    ru_name, en_name = ALL_CATS[cat]
+    theme, typ = c["theme"], c["type"]
+    ru, en, aru, aen = c["ru"], c["en"], c["answer_ru"], c["answer_en"]
+    # riddles and tasks show their type; questions show their theme
+    if typ == "question":
+        ru_name, en_name = ALL_CATS[theme]
+        icon = ICONS[theme]
+    else:
+        ru_name, en_name = TYPES[typ]
+        icon = ICONS["riddle" if typ == "riddle" else "dare"]
     long = len(ru) > 78
     ans = f'<div class="ans"><b>{e(aru)}</b> · <i>{e(aen)}</i></div>' if aru else ''
-    return (f'<div class="pc" data-cat="{cat}"><div class="fr"></div>{corners()}'
-            f'<div class="in"><div class="cat"><span class="ic">{ICONS[cat]}</span><span>{e(ru_name)}</span></div>'
+    return (f'<div class="pc" data-cat="{theme}" data-type="{typ}"><div class="fr"></div>{corners()}'
+            f'<div class="in"><div class="cat"><span class="ic">{icon}</span><span>{e(ru_name)}</span></div>'
             f'<div class="caten">{e(en_name)}</div>{orn(mark)}'
             f'<div class="body"><div class="ru{" sm" if long else ""}">{e(ru)}</div><div class="en">{e(en)}</div></div>'
             f'<div class="foot">{ans}<div class="num">{i:02d}</div></div></div></div>')
 
 fronts = [front(i + 1, c, MARKS[i % len(MARKS)]) for i, c in enumerate(deck)]
-answers = [[c[3], c[4]] if c[3] else None for c in deck]
+answers = [[c["answer_ru"], c["answer_en"]] if c["answer_ru"] else None for c in deck]
+types_list = [c["type"] for c in deck]
+themes_list = [c["theme"] for c in deck]
 
 CARD_CSS = open("/tmp/cardcss.css", encoding="utf8").read()
 BACK = open("/tmp/back.html", encoding="utf8").read()
@@ -72,14 +63,30 @@ body{color:#f4ead9;font-family:"Cormorant Garamond",Georgia,serif;-webkit-font-s
 button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .pc .orn img.am{height:9.5mm;width:auto;max-width:19mm;object-fit:contain;display:block;flex:none}
 
-.page{min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:22px 16px 26px}
+.page{min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:16px 0 18px}
+.hd,.meta,.answer,.actions,footer{padding-left:14px;padding-right:14px}
 .hd{text-align:center}
 .hd .k{font-family:"Cormorant SC",serif;font-weight:500;font-size:12.5px;letter-spacing:.36em;padding-left:.36em;color:#ecd9bd}
-.hd .t{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:42px;line-height:1.02;margin-top:6px}
-.hd .s{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:20px;color:#ecd9bd;margin-top:3px}
+.hd .t{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:36px;line-height:1.02;margin-top:4px}
+.hd .s{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:18px;color:#ecd9bd;margin-top:2px}
+
+.filters{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:6px;margin-top:12px;width:100vw;max-width:100vw;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:3px 14px;scroll-padding:0 14px}
+.filters::-webkit-scrollbar{display:none}
+.filters::before,.filters::after{content:"";margin:auto}
+@media (min-width:760px){.filters{width:auto;max-width:900px;flex-wrap:wrap;justify-content:center}}
+.filters.themes{margin-top:4px}
+.filters button{font-family:"Cormorant SC",serif;font-weight:500;font-size:12.5px;letter-spacing:.14em;color:#ecd9bd;background:rgba(74,10,18,.35);
+  border:1px solid rgba(236,217,189,.38);padding:7px 11px;min-height:34px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.filters button i{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;letter-spacing:.02em;opacity:.8;text-transform:none}
+.filters button[aria-pressed="true"]{background:#f4ead9;border-color:#c9a36a;color:#6b0f1a;box-shadow:0 0 0 1px rgba(201,163,106,.6),0 4px 12px rgba(10,0,2,.35)}
+.filters button[aria-pressed="true"] i{opacity:.85}
+.filters button.empty{opacity:.45;border-style:dashed}
+.filters button[disabled]{cursor:default}
+.filters.themes button{font-size:12px}
+@media (max-width:400px){.filters button{font-size:11.5px;padding:6px 9px;letter-spacing:.1em}}
 
 /* stage */
-.stage{position:relative;width:var(--dw,280px);height:var(--dh,391px);margin:16px auto 0;perspective:1400px;cursor:pointer;
+.stage{position:relative;width:var(--dw,280px);height:var(--dh,391px);margin:14px auto 0;perspective:1400px;cursor:pointer;
   -webkit-tap-highlight-color:transparent;outline:none}
 .stage:focus-visible{outline:1px solid rgba(236,217,189,.6);outline-offset:10px;border-radius:12px}
 .ghost{position:absolute;inset:0;border-radius:10px;overflow:hidden;box-shadow:0 10px 26px rgba(10,0,2,.45);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -175,8 +182,10 @@ JS = r'''
 (function(){
   var FRONTS = __FRONTS__;
   var ANSWERS = __ANSWERS__;
+  var TYPES = __TYPES__;
+  var THEMES = __THEMES__;
   var N = FRONTS.length;
-  var KEY = 'sasha-cards-deck-v100';
+  var KEY = 'sasha-cards-deck-v2';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var stage = document.getElementById('stage'), hero = document.getElementById('hero');
@@ -186,12 +195,13 @@ JS = r'''
   var countEl = document.getElementById('count'), barEl = document.getElementById('bar');
   var statusEl = document.getElementById('status'), answerEl = document.getElementById('answer');
   var spinBtn = document.getElementById('spin'), reshufBtn = document.getElementById('reshuffle');
+  var typeBtns = [].slice.call(document.querySelectorAll('#types button'));
+  var themeBtns = [].slice.call(document.querySelectorAll('#themes button'));
 
-  // layout: card size in px, fixed before interaction so nothing shifts
   function layout(){
     var vw = document.documentElement.clientWidth, vh = window.innerHeight;
-    var dw = Math.min(300, vw - 84, (vh - 392) * 63 / 88);
-    dw = Math.max(190, dw);
+    var dw = Math.min(290, vw - 84, (vh - 486) * 63 / 88);
+    dw = Math.max(180, dw);
     var r = document.documentElement.style;
     r.setProperty('--dw', dw + 'px');
     r.setProperty('--dh', (dw * 88 / 63) + 'px');
@@ -199,32 +209,69 @@ JS = r'''
   }
   layout(); window.addEventListener('resize', layout);
 
-  // deck state: shuffled order, no repeats until all 100 are drawn
-  var order = [], pos = 0, current = -1, busy = false, finished = false;
-  function shuffled(){
-    var a = []; for (var i = 0; i < N; i++) a.push(i);
-    for (var j = N - 1; j > 0; j--) {
+  // filters
+  var fType = 'all', fTheme = 'all';
+  function poolFor(t, th){
+    var a = [];
+    for (var i = 0; i < N; i++) if ((t === 'all' || TYPES[i] === t) && (th === 'all' || THEMES[i] === th)) a.push(i);
+    return a;
+  }
+  function pool(){ return poolFor(fType, fTheme); }
+  function comboKey(){ return fType + '|' + fTheme; }
+
+  function shuffled(arr){
+    var a = arr.slice();
+    for (var j = a.length - 1; j > 0; j--) {
       var k = Math.floor(Math.random() * (j + 1)); var t = a[j]; a[j] = a[k]; a[k] = t;
     }
     return a;
   }
-  function save(){ try { sessionStorage.setItem(KEY, JSON.stringify({o: order, p: pos})); } catch (e) {} }
+  function validOrder(o, p){
+    if (!Array.isArray(o) || o.length !== p.length) return false;
+    var s = {}; p.forEach(function(x){ s[x] = 1; });
+    var seen = {};
+    for (var i = 0; i < o.length; i++) { if (!s[o[i]] || seen[o[i]]) return false; seen[o[i]] = 1; }
+    return true;
+  }
+
+  // separate progress for every type + theme combination
+  var states = {};
+  function st(){
+    var k = comboKey();
+    if (!states[k]) states[k] = {order: shuffled(pool()), pos: 0, current: -1};
+    return states[k];
+  }
+  function save(){
+    try { sessionStorage.setItem(KEY, JSON.stringify({t: fType, th: fTheme, s: states})); } catch (e) {}
+  }
   function load(){
     try {
       var s = JSON.parse(sessionStorage.getItem(KEY) || 'null');
-      if (s && Array.isArray(s.o) && s.o.length === N) {
-        var seen = {}; for (var i = 0; i < N; i++) { var v = s.o[i]; if (typeof v !== 'number' || v < 0 || v >= N || seen[v]) return false; seen[v] = 1; }
-        order = s.o; pos = Math.max(0, Math.min(N, s.p | 0)); return true;
-      }
+      if (!s || !s.s) return;
+      var okT = ['all','question','riddle','task'], okTh = ['all','sasha','culture','tech','mystic','spicy'];
+      if (okT.indexOf(s.t) >= 0) fType = s.t;
+      if (okTh.indexOf(s.th) >= 0) fTheme = s.th;
+      Object.keys(s.s).forEach(function(k){
+        var parts = k.split('|'); if (parts.length !== 2) return;
+        var p = poolFor(parts[0], parts[1]);
+        var v = s.s[k];
+        if (v && validOrder(v.order, p)) states[k] = {order: v.order, pos: Math.max(0, Math.min(p.length, v.pos | 0)), current: typeof v.current === 'number' ? v.current : -1};
+      });
     } catch (e) {}
-    return false;
   }
-  if (!load()) { order = shuffled(); pos = 0; }
+  load();
+
+  var busy = false;
 
   function setStatus(ru, en){ statusEl.innerHTML = ru + '<small>' + en + '</small>'; }
   function renderCount(){
-    countEl.innerHTML = '<b>' + pos + '</b> / ' + N;
-    barEl.style.width = (pos / N * 100) + '%';
+    var s = st(), P = pool().length;
+    countEl.innerHTML = '<b>' + s.pos + '</b> / ' + P;
+    barEl.style.width = (P ? s.pos / P * 100 : 0) + '%';
+  }
+  function setSpinLabel(ru, en){
+    spinBtn.querySelector('.ru').textContent = ru;
+    spinBtn.querySelector('.en').textContent = en;
   }
   function clearAnswer(){ answerEl.innerHTML = ''; }
   function showAnswerPrompt(i){
@@ -241,19 +288,79 @@ JS = r'''
     answerEl.innerHTML = '<div class="ans-open"><span>Ответ · Answer</span><b>' + a[0] + '</b> · <i>' + a[1] + '</i></div>';
   }
 
-  function idle(){
-    hero.classList.remove('shown');
+  function showBack(){
+    hero.classList.remove('shown', 'land');
     stage.classList.add('idle');
-    setStatus('Нажмите кнопку, и колода выберет карту', 'Press the button and the deck will choose a card');
+    reelwin.classList.remove('on'); shade.classList.remove('on');
   }
 
+  // reflect the current combination: its counter, its last card (or the deck back)
+  function renderCombo(){
+    var s = st(), P = pool().length;
+    clearAnswer();
+    renderCount();
+    if (s.pos > 0 && s.current >= 0) {
+      frontEl.innerHTML = FRONTS[s.current];
+      hero.classList.add('shown');
+      stage.classList.remove('idle');
+      var left = P - s.pos;
+      if (left === 0) {
+        setStatus('Карта ' + (s.current + 1) + ' · выпала последняя из ' + P, 'Card ' + (s.current + 1) + ' · the last of ' + P + '. Next spin reshuffles');
+        setSpinLabel('Перемешать и крутить', 'Reshuffle and spin');
+      } else {
+        setStatus('Карта ' + (s.current + 1) + ' · осталось: ' + left, 'Card ' + (s.current + 1) + ' · left: ' + left);
+        setSpinLabel('Крутить ещё', 'Spin again');
+      }
+      showAnswerPrompt(s.current);
+    } else {
+      showBack();
+      setSpinLabel('Крутить колоду', 'Spin the deck');
+      setStatus('Нажмите кнопку, и колода выберет карту', 'Press the button and the deck will choose a card');
+    }
+  }
+
+  function syncPills(){
+    typeBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.type === fType ? 'true' : 'false'); });
+    themeBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.theme === fTheme ? 'true' : 'false'); });
+    // dim combinations that have no cards
+    typeBtns.forEach(function(b){ b.classList.toggle('empty', poolFor(b.dataset.type, fTheme).length === 0); });
+    themeBtns.forEach(function(b){ b.classList.toggle('empty', poolFor(fType, b.dataset.theme).length === 0); });
+  }
+
+  var TYPE_NAMES = {question: ['вопросов', 'questions'], riddle: ['загадок', 'riddles'], task: ['заданий', 'tasks']};
+
+  function choose(kind, value){
+    if (busy) return;
+    var note = null;
+    if (kind === 'type') {
+      fType = value;
+      if (pool().length === 0) {
+        fTheme = 'all';
+        note = ['В этой теме нет ' + TYPE_NAMES[value][0] + ', показаны все темы', 'No ' + TYPE_NAMES[value][1] + ' in that theme, showing all themes'];
+      }
+    } else {
+      fTheme = value;
+      if (pool().length === 0) {
+        var tn = TYPE_NAMES[fType];
+        fType = 'all';
+        note = ['Здесь нет ' + tn[0] + ', показаны все типы карт', 'No ' + tn[1] + ' here, showing all card types'];
+      }
+    }
+    syncPills();
+    renderCombo();
+    if (note) setStatus(note[0], note[1]);
+    save();
+  }
+  typeBtns.forEach(function(b){ b.addEventListener('click', function(){ choose('type', b.dataset.type); }); });
+  themeBtns.forEach(function(b){ b.addEventListener('click', function(){ choose('theme', b.dataset.theme); }); });
+
   function buildReel(target){
-    // a strip of card fronts racing past, ending on the chosen card
+    var p = pool();
     var len = reduce ? 3 : 26;
     var html = '';
     for (var s = 0; s < len - 1; s++) {
-      var r = Math.floor(Math.random() * N);
-      if (s === len - 2 && r === target) r = (r + 1) % N;
+      var r = p[Math.floor(Math.random() * p.length)];
+      if (s === len - 2 && r === target && p.length > 1) r = p[(p.indexOf(r) + 1) % p.length];
       html += '<div class="it">' + FRONTS[r] + '</div>';
     }
     html += '<div class="it">' + FRONTS[target] + '</div>';
@@ -263,22 +370,27 @@ JS = r'''
     return len;
   }
 
+  function setFiltersDisabled(d){
+    typeBtns.concat(themeBtns).forEach(function(b){ b.disabled = d; });
+  }
+
   function spin(){
     if (busy) return;
+    var s = st(), P = pool().length;
+    if (!P) return;
     busy = true;
     spinBtn.disabled = true;
     reshufBtn.disabled = true;
+    setFiltersDisabled(true);
     clearAnswer();
 
     var reshuffled = false;
-    if (pos >= N) { order = shuffled(); pos = 0; reshuffled = true; }
-    var i = order[pos];
-    pos++;
-    current = i;
-    finished = false;
+    if (s.pos >= P) { s.order = shuffled(pool()); s.pos = 0; reshuffled = true; }
+    var i = s.order[s.pos];
+    s.pos++;
+    s.current = i;
     save();
 
-    // reset to back side
     hero.classList.remove('shown', 'land');
     stage.classList.remove('idle');
     stage.classList.add('busy');
@@ -289,7 +401,6 @@ JS = r'''
     var flipDelay = reduce ? 0 : 520;
 
     setTimeout(function(){
-      // turn the deck over to the racing reel
       hero.classList.add('shown');
       setTimeout(function(){
         reelwin.classList.add('on'); shade.classList.add('on');
@@ -306,67 +417,53 @@ JS = r'''
 
   function land(i){
     frontEl.innerHTML = FRONTS[i];
-    // swap reel for the final front (identical image) without visible change
     reelwin.classList.remove('on'); shade.classList.remove('on');
     stage.classList.remove('busy');
     hero.classList.add('land');
     renderCount();
-    var left = N - pos;
+    var s = st(), P = pool().length;
+    var left = P - s.pos;
     if (left === 0) {
-      finished = true;
-      setStatus('Карта ' + (i + 1) + ' · выпала последняя из ' + N, 'Card ' + (i + 1) + ' · the last of ' + N + '. Next spin reshuffles the deck');
-      spinBtn.querySelector('.ru').textContent = 'Перемешать и крутить';
-      spinBtn.querySelector('.en').textContent = 'Reshuffle and spin';
+      setStatus('Карта ' + (i + 1) + ' · выпала последняя из ' + P, 'Card ' + (i + 1) + ' · the last of ' + P + '. Next spin reshuffles');
+      setSpinLabel('Перемешать и крутить', 'Reshuffle and spin');
     } else {
-      setStatus('Карта ' + (i + 1) + ' · осталось в колоде: ' + left, 'Card ' + (i + 1) + ' · left in deck: ' + left);
-      spinBtn.querySelector('.ru').textContent = 'Крутить ещё';
-      spinBtn.querySelector('.en').textContent = 'Spin again';
+      setStatus('Карта ' + (i + 1) + ' · осталось: ' + left, 'Card ' + (i + 1) + ' · left: ' + left);
+      setSpinLabel('Крутить ещё', 'Spin again');
     }
     showAnswerPrompt(i);
     if (navigator.vibrate) { try { navigator.vibrate(18); } catch (e) {} }
     busy = false;
     spinBtn.disabled = false;
     reshufBtn.disabled = false;
+    setFiltersDisabled(false);
   }
 
   function reshuffle(){
     if (busy) return;
-    order = shuffled(); pos = 0; current = -1; finished = false;
+    var s = st(), P = pool().length;
+    s.order = shuffled(pool()); s.pos = 0; s.current = -1;
     save();
-    clearAnswer();
-    reelwin.classList.remove('on'); shade.classList.remove('on');
-    spinBtn.querySelector('.ru').textContent = 'Крутить колоду';
-    spinBtn.querySelector('.en').textContent = 'Spin the deck';
-    renderCount();
-    idle();
-    setStatus('Колода перемешана: все ' + N + ' карт снова в игре', 'Deck reshuffled: all ' + N + ' cards are back in play');
+    renderCombo();
+    setStatus('Перемешано: все ' + P + ' карт этого выбора снова в игре', 'Reshuffled: all ' + P + ' cards of this selection are back in play');
   }
 
-  // tap on a revealed card: riddles reveal the answer first, otherwise flip back to the deck side
   stage.addEventListener('click', function(){
-    if (busy || current < 0) return;
-    if (ANSWERS[current] && answerEl.querySelector('button')) { revealAnswer(current); return; }
+    var s = st();
+    if (busy || s.current < 0 || s.pos === 0) return;
+    if (ANSWERS[s.current] && answerEl.querySelector('button')) { revealAnswer(s.current); return; }
     hero.classList.toggle('shown');
   });
   stage.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!busy) spin(); } });
   spinBtn.addEventListener('click', spin);
   reshufBtn.addEventListener('click', reshuffle);
 
-  renderCount();
-  if (pos > 0) {
-    // restore the last drawn card after a reload
-    current = order[pos - 1];
-    frontEl.innerHTML = FRONTS[current];
-    hero.classList.add('shown');
-    var left = N - pos;
-    if (left === 0) { spinBtn.querySelector('.ru').textContent = 'Перемешать и крутить'; spinBtn.querySelector('.en').textContent = 'Reshuffle and spin'; }
-    else { spinBtn.querySelector('.ru').textContent = 'Крутить ещё'; spinBtn.querySelector('.en').textContent = 'Spin again'; }
-    setStatus('Карта ' + (current + 1) + ' · осталось в колоде: ' + left, 'Card ' + (current + 1) + ' · left in deck: ' + left);
-    showAnswerPrompt(current);
-  } else idle();
+  syncPills();
+  renderCombo();
 
-  // expose for testing
-  window.__deckState = function(){ return {pos: pos, order: order.slice(), current: current, busy: busy, n: N}; };
+  window.__deckState = function(){
+    var s = st();
+    return {pos: s.pos, order: s.order.slice(), current: s.current, busy: busy, n: pool().length, type: fType, theme: fTheme, pool: pool(), types: TYPES, themes: THEMES};
+  };
 })();
 '''
 
@@ -391,6 +488,21 @@ page = f'''<!doctype html>
     <div class="t">Sasha Shemet’s Birthday</div>
     <div class="s">19 · 12 · 2026 · Бедугул, Бали</div>
   </header>
+
+  <div class="filters" id="types" role="group" aria-label="Тип карты · Card type">
+    <button type="button" data-type="all" aria-pressed="true">Все <i>· All</i></button>
+    <button type="button" data-type="question" aria-pressed="false">Вопросы <i>· Questions</i></button>
+    <button type="button" data-type="riddle" aria-pressed="false">Загадки <i>· Riddles</i></button>
+    <button type="button" data-type="task" aria-pressed="false">Задания <i>· Tasks</i></button>
+  </div>
+  <div class="filters themes" id="themes" role="group" aria-label="Тема · Theme">
+    <button type="button" data-theme="all" aria-pressed="true">Все темы <i>· All themes</i></button>
+    <button type="button" data-theme="sasha" aria-pressed="false">Про Сашу <i>· Sasha</i></button>
+    <button type="button" data-theme="culture" aria-pressed="false">Культура и путешествия <i>· Culture &amp; Travel</i></button>
+    <button type="button" data-theme="tech" aria-pressed="false">Технологии и AI <i>· Tech &amp; AI</i></button>
+    <button type="button" data-theme="mystic" aria-pressed="false">Мистика <i>· Mysticism</i></button>
+    <button type="button" data-theme="spicy" aria-pressed="false">С перчинкой <i>· Spicy</i></button>
+  </div>
 
   <div class="stage idle" id="stage" role="button" tabindex="0" aria-label="Карта · Card">
     <div class="floaty" style="position:absolute;inset:0">
@@ -424,7 +536,7 @@ page = f'''<!doctype html>
 </main>
 
 <script>
-{JS.replace("__FRONTS__", json.dumps(fronts, ensure_ascii=False)).replace("__ANSWERS__", json.dumps(answers, ensure_ascii=False))}
+{JS.replace("__FRONTS__", json.dumps(fronts, ensure_ascii=False)).replace("__ANSWERS__", json.dumps(answers, ensure_ascii=False)).replace("__TYPES__", json.dumps(types_list)).replace("__THEMES__", json.dumps(themes_list))}
 </script>
 </body>
 </html>
