@@ -15,6 +15,9 @@ assert len(deck) == 100, len(deck)
 ALL_CATS = dict(THEMES)
 ICONS = dict(ICONS)
 ICONS["culture"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5-5 2.2 2.2-5z"/></svg>'
+ICONS["cinema"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 9h18M7 5l2 4M12 5l2 4M17 5l2 4"/></svg>'
+ICONS["art"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="1"/><path d="M7.5 16.5l3.5-5 2.5 3 1.8-2.2 2.2 4.2z"/><circle cx="15.5" cy="8" r="1.4"/></svg>'
+ICONS["travel"] = ICONS["culture"]
 ICONS["tech"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l1.9 6.1 6.1 1.9-6.1 1.9L12 18.8l-1.9-6.1L4 10.8l6.1-1.9z"/><path d="M18.6 16.4l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z" fill="currentColor" stroke="none"/></svg>'
 ICONS["mystic"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/><path d="M17.5 3.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor" stroke="none"/></svg>'
 ICONS["spicy"] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.4-7.5-9.6A4 4 0 0 1 12 8.5a4 4 0 0 1 7.5 2.4c0 5.2-7.5 9.6-7.5 9.6z"/><path d="M14.5 3.2c.2 1.4 1.3 1.8 1.1 3.2"/></svg>'
@@ -71,7 +74,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .hd .s{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:18px;color:#ecd9bd;margin-top:2px}
 
 .controls{width:min(340px,calc(100vw - 36px));margin:16px auto 0;display:flex;flex-direction:column;gap:8px}
-.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:3px;border-radius:999px;border:1px solid rgba(243,231,211,.34);
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;border-radius:999px;border:1px solid rgba(243,231,211,.34);
   background:rgba(40,4,10,.42);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
 .seg button{font-family:"Cormorant SC",serif;font-weight:500;font-size:15px;letter-spacing:.08em;padding:0 2px 0 calc(2px + .08em);
   min-height:40px;border:0;border-radius:999px;background:transparent;color:#f7efe2;cursor:pointer;white-space:nowrap;
@@ -256,7 +259,7 @@ JS = r'''
     try {
       var s = JSON.parse(sessionStorage.getItem(KEY) || 'null');
       if (!s || !s.s) return;
-      var okT = ['all','question','riddle','task'], okTh = ['all','sasha','culture','tech','mystic','spicy'];
+      var okT = ['all','question','riddle'], okTh = ['all','sasha','cinema','art','travel','tech','spicy','riddle'];
       if (okT.indexOf(s.t) >= 0) fType = s.t;
       if (okTh.indexOf(s.th) >= 0) fTheme = s.th;
       Object.keys(s.s).forEach(function(k){
@@ -327,7 +330,7 @@ JS = r'''
     }
   }
 
-  var THEME_RU = {all: 'Все темы', sasha: 'Про Сашу', culture: 'Культура и путешествия', tech: 'Технологии и AI', mystic: 'Мистика', spicy: 'С перчинкой'};
+  var THEME_RU = {all: 'Все темы', sasha: 'Про Сашу', cinema: 'Кино и музыка', art: 'Арт, дизайн и архитектура', travel: 'Путешествия и отели', tech: 'Технологии и AI', spicy: 'С перчинкой', riddle: 'Загадки'};
   function syncPills(){
     typeBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.type === fType ? 'true' : 'false'); });
     typeBtns.forEach(function(b){ b.classList.toggle('empty', poolFor(b.dataset.type, fTheme).length === 0); });
@@ -340,7 +343,7 @@ JS = r'''
     themeSel.value = fTheme;
   }
 
-  var TYPE_NAMES = {question: ['вопросов', 'questions'], riddle: ['загадок', 'riddles'], task: ['заданий', 'tasks']};
+  var TYPE_NAMES = {question: ['вопросов', 'questions'], riddle: ['загадок', 'riddles']};
 
   function choose(kind, value){
     if (busy) return;
@@ -507,17 +510,18 @@ page = f'''<!doctype html>
       <button type="button" data-type="all" aria-pressed="true">Все</button>
       <button type="button" data-type="question" aria-pressed="false">Вопросы</button>
       <button type="button" data-type="riddle" aria-pressed="false">Загадки</button>
-      <button type="button" data-type="task" aria-pressed="false">Задания</button>
     </div>
     <label class="themebox" for="themeSel">
       <span class="tl">Тема</span>
       <select id="themeSel" aria-label="Тема">
         <option value="all">Все темы</option>
         <option value="sasha">Про Сашу</option>
-        <option value="culture">Культура и путешествия</option>
+        <option value="cinema">Кино и музыка</option>
+        <option value="art">Арт, дизайн и архитектура</option>
+        <option value="travel">Путешествия и отели</option>
         <option value="tech">Технологии и AI</option>
-        <option value="mystic">Мистика</option>
         <option value="spicy">С перчинкой</option>
+        <option value="riddle">Загадки</option>
       </select>
       <span class="chev" aria-hidden="true"></span>
     </label>
