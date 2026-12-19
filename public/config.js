@@ -9,7 +9,7 @@ window.INVITE = {
   stayNote: "Ночёвка с 19 на 20 декабря, 20-го — баня",
 
   gatherTime: "около 18:30",        // сбор гостей на месте
-  transferThereTime: "17:15",       // выезд трансфера ТУДА
+  transferThereTime: "16:00",       // выезд трансфера ТУДА
   transferBackTime: "23:00",        // выезд трансфера ОБРАТНО
 
   venueName: "Golden Goose Villas",
@@ -17,7 +17,7 @@ window.INVITE = {
   venueMapUrl: "https://maps.app.goo.gl/xaA622LGYhZ1H6Ho9?g_st=ic",
 
   transferPointName: "Точка отправления трансфера",
-  transferMapUrl: "https://maps.app.goo.gl/FRPcCvMkCpSR9VD46?g_st=ic",
+  transferMapUrl: "https://maps.app.goo.gl/59CwYqHRZRg7XPZh6?g_st=ic",
 
   // Подарок
   ocbcNumber: "7588-1001-3253",
